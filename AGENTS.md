@@ -245,6 +245,17 @@ repository.
   `.praxis-inbox/<requestId>.json` on a `praxis-inbox/...` branch. The inbox
   relays it unchanged (`DF-ROS-2026-A045`).
 
+## CI observation discipline
+
+Keep incremental commits, pushes, and durable checkpoints at coherent recovery
+boundaries, but do not wait for remote CI after every push. Continue the next
+independent in-scope slice while debounced CI batches or runs. Run local checks
+when they inform implementation; inspect remote build/CI status at the final
+implementation boundary by default. Inspect it earlier only when its result
+gates the next action, protects a high-risk boundary, or is required for
+merge/release/publication. Never treat queued, cancelled, unavailable, or
+unobserved CI as passing.
+
 ## Lifecycle commands
 
 Installation, verification, diagnosis and upgrade go through the standard
