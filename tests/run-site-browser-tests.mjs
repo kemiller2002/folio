@@ -9,6 +9,7 @@ const site = path.join(root, "site-dist");
 
 const mime = {
   ".html": "text/html; charset=utf-8",
+  ".js": "text/javascript; charset=utf-8",
   ".css": "text/css; charset=utf-8",
   ".json": "application/json; charset=utf-8"
 };
@@ -70,13 +71,19 @@ async function assertMinTarget(page, locator, minimum, label) {
 }
 
 const { server, baseURL } = await serve();
-const engines = [
+const availableEngines = [
   ["chromium", chromium],
   ["firefox", firefox],
   ["webkit", webkit]
 ];
+const requestedEngine = process.env.FOLIO_BROWSER;
+const engines = requestedEngine === undefined
+  ? availableEngines
+  : availableEngines.filter(([name]) => name === requestedEngine);
+if (engines.length === 0) throw new Error(`Unsupported FOLIO_BROWSER: ${requestedEngine}`);
 const phoneWidths = [320, 390, 430];
 const siteManifest = JSON.parse(fs.readFileSync(path.join(site, "site-manifest.json"), "utf8"));
+const packageVersion = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8")).version;
 const mobileRoutes = [
   "/",
   "/capabilities/",
@@ -84,17 +91,34 @@ const mobileRoutes = [
   "/reports/signal-results/",
   "/reports/signal-results/preview.html",
   ...siteManifest.components.map(component => `/components/${component.slug}/`),
-  ...siteManifest.components.map(component => `/demos/${component.slug}/1.html`)
+  ...siteManifest.components.map(component => `/demos/${component.slug}/1.html`),
+  "/profiles/",
+  ...siteManifest.profileExamples.flatMap(profile => [`/profiles/${profile.slug}/`, `/profiles/${profile.slug}/preview.html`]),
+  "/journals/",
+  ...siteManifest.journalExamples.flatMap(journal => [`/journals/${journal.slug}/`, `/journals/${journal.slug}/preview.html`]),
+  ...siteManifest.recipes.flatMap(recipe => [`/recipes/${recipe.slug}/`, `/demos/${recipe.demoSlug}/1.html`, `/demos/${recipe.demoSlug}/2.html`, `/demos/${recipe.demoSlug}/3.html`])
 ];
 
 try {
   for (const [name, engine] of engines) {
     const browser = await engine.launch({ headless: true });
     const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+    const warnings = [];
+    page.on("console", message => {
+      if (message.type() === "warning") warnings.push(message.text());
+    });
 
     await page.goto(baseURL + "/");
+    const runtime = await page.evaluate(() => window.__ECHELON_RUNTIME__);
+    assert.deepEqual(runtime, {
+      schemaVersion: 1,
+      libraries: { folio: { version: packageVersion } }
+    }, `${name}: production runtime registry matches package metadata`);
+    await page.evaluate(() => import("/assets/runtime.js?repeat=1"));
+    assert.equal(warnings.length, 0, `${name}: repeated Folio initialization is silent`);
     assert.equal(await page.locator("h1").textContent(), "Folio", `${name}: home title`);
-    assert.equal(await page.locator(".component-card").count(), siteManifest.componentCount, `${name}: component count`);
+    assert.equal(await page.locator("#components .component-card").count(), siteManifest.componentCount, `${name}: component count`);
+    assert.equal(await page.locator("#recipes .component-card").count(), siteManifest.recipeCount, `${name}: recipe count`);
 
     await page.goto(baseURL + "/components/columns/");
     assert.equal(await page.locator("[data-example]").count(), 3, `${name}: three examples`);
@@ -115,6 +139,17 @@ try {
     const reportPreview = page.frameLocator("iframe").first();
     await reportPreview.locator("ef-print-integrity").first().waitFor({state: "attached"});
     assert.equal(await reportPreview.locator("ef-print-metric").count() >= 4, true, `${name}: report preview exposes metrics`);
+
+    await page.goto(baseURL + "/profiles/");
+    assert.match(await page.locator("h1").innerText(), /Resume and professional profile/i, `${name}: profile family title`);
+    for (const profile of siteManifest.profileExamples) {
+      await page.goto(baseURL + `/profiles/${profile.slug}/`);
+      const profilePreview = page.frameLocator("iframe").first();
+      const rowEnd = profilePreview.locator(".ef-row > [data-row-end]").first();
+      await rowEnd.waitFor({state: "attached"});
+      assert.equal(await rowEnd.evaluate(element => getComputedStyle(element).whiteSpace), "nowrap", `${name}: ${profile.id} preview applies Folio recipes`);
+      assert.match(await page.locator("details pre").textContent(), /class="ef-row"/, `${name}: ${profile.id} exposes semantic source`);
+    }
 
     await page.goto(baseURL + "/agents/");
     assert.match(await page.locator("h1").innerText(), /not a pagination engine/i, `${name}: agent boundary`);
@@ -186,6 +221,16 @@ try {
       assert.equal(printColumnCount, "2", `${name} ${width}px: print media keeps Folio column contract`);
 
       await page.emulateMedia({ media: "screen" });
+      for (const profile of siteManifest.profileExamples) {
+        await page.goto(baseURL + `/profiles/${profile.slug}/preview.html`);
+        const stacked = await page.locator(".ef-row").first().evaluate(element => getComputedStyle(element).gridTemplateColumns.split(" ").filter(Boolean).length);
+        assert.equal(stacked, 1, `${name} ${width}px: ${profile.id} rows stack on phones`);
+        await page.emulateMedia({ media: "print" });
+        const printTracks = await page.locator(".ef-row").first().evaluate(element => getComputedStyle(element).gridTemplateColumns.split(" ").filter(Boolean).length);
+        assert.equal(printTracks, 2, `${name} ${width}px: ${profile.id} print media restores aligned rows`);
+        await page.emulateMedia({ media: "screen" });
+      }
+
       await page.goto(baseURL + "/demos/sidebar/1.html");
       const mobileSidebarTracks = await page.locator("ef-print-sidebar").evaluate(element =>
         getComputedStyle(element).gridTemplateColumns.split(" ").filter(Boolean).length
@@ -203,7 +248,7 @@ try {
     await browser.close();
   }
 
-  console.log("Folio site browser checks passed at desktop and 320/390/430px in Chromium, Firefox, and WebKit.");
+  console.log(`Folio site browser checks passed at desktop and 320/390/430px in ${engines.map(([engineName]) => engineName).join(", ")}.`);
 } finally {
   await new Promise(resolve => server.close(resolve));
 }

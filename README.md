@@ -14,7 +14,7 @@ Installed engineering foundation:
 - State-Directed Engineering / Ordo (SDE) 1.3.0
 - Visual Engineering 1.0.0
 - Communication Engineering 1.0.0 operational context
-- Limen 0.6.2
+- Limen 0.7.1 (`@echelon-foundry/limen`; boundary declared not applicable until preview engine code exists)
 
 ## Architecture direction
 
@@ -27,7 +27,7 @@ Renderer capability is intentionally tiered:
 - **P2 Deterministic Chromium:** controlled automated PDF export.
 - **P3 Enhanced paged media:** optional publishing-engine capabilities such as richer running content, automatic footnotes, target page counters, sidenotes, bleed, and crop marks.
 
-Limen is installed for a future interactive preview/configuration application. It is not intended to become the pagination engine.
+Limen is installed for a future interactive preview/configuration application. Until that engine code exists, `limen.config.json` declares the boundary `notApplicable` (Limen 0.7 no longer passes an empty boundary silently). It is not intended to become the pagination engine.
 
 ## Start here
 
@@ -69,7 +69,13 @@ The currently registered Folio components are:
 - `ef-print-toc`
 - `ef-print-note`
 
-The package identifier remains `@echelon-foundry/print-components`. Version 0.2.0 expands the public primitive surface while preserving zero runtime dependencies and CSS-first behavior.
+The package identifier remains `@echelon-foundry/print-components`. Version 0.4.3 preserves zero runtime dependencies and CSS-first print behavior while adding production runtime metadata, and keeps that runtime metadata consistent when the package version changes.
+
+Applications that import the component entry point receive Folio's exact loaded
+version in `window.__ECHELON_RUNTIME__.libraries.folio`. Consumers that only
+need the diagnostic may import `@echelon-foundry/print-components/runtime`.
+The registry is machine-readable and does not inject version text into printed
+documents.
 
 ## Folio documentation site
 
@@ -94,3 +100,23 @@ Agent usage rules are in [docs/AGENT-USAGE.md](docs/AGENT-USAGE.md).
 Folio now includes a canonical Signal consumer fixture at `tests/fixtures/reports/signal-results.html` and a generated documentation example at `reports/signal-results/`.
 
 The fixture proves a substantial results document using existing Folio primitives plus three report-specific presentation contracts: `ef-print-metric`, `ef-print-integrity`, and `ef-print-finding`. Scoring, privacy, comparability, confidence, and recommendations remain application-owned. See `docs/recipes/SIGNAL-RESULTS-REPORT.md`.
+
+## Professional profile / resume family
+
+Folio reproduces a real two-variant resume and a generalized professional profile from semantic HTML plus stylesheet recipes in the public `ef-print-recipes` layer: `.ef-identity`, `.ef-row` with `[data-row-end]`, `.ef-entry`, `.ef-lead-list`, `.ef-inline-list`, `.ef-labeled`, `.ef-category-grid`, and `.ef-dense`. No resume-specific elements exist. Fixtures live in `tests/fixtures/profiles/`; the generated site shows them under `profiles/`. See `docs/recipes/PROFESSIONAL-PROFILE.md`.
+
+## Object metadata and diagram/workflow printing
+
+Folio's architecture now explicitly supports consumer-supplied descriptive object metadata and print/PDF projection of workflow/diagram content.
+
+Metadata is not hidden application state inside Folio. Consumers decide which fields are source-only, visible, export/provenance, or accessibility metadata.
+
+Workflow/diagram objects may preserve authored colors, but printed meaning must survive grayscale and backgrounds-disabled output. Folio owns page fitting, tiling, fragmentation, and renderer capability behavior; graph semantics/routing remain with the consuming application/Studio.
+
+See `docs/requirements/OBJECT-METADATA-AND-DIAGRAM-PRINT.md`.
+
+## License
+
+Source available under PolyForm Noncommercial 1.0.0 for permitted noncommercial uses. Commercial use requires a separate license from Echelon Foundry. Previously distributed versions remain subject to the licenses under which they were released.
+
+Commercial licensing information is forthcoming.

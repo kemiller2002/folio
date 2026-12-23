@@ -727,8 +727,304 @@ The Folio test suite MUST add canonical fixtures for at least:
 - **EPC-RPT-096 MUST** preserve Folio's standards-first, semantic-HTML, CSS-pagination architecture while adding report composition support.
 
 
+## 27. Professional profile / resume document family
 
-## 24. Bounded sheets and adaptive fit
+Work item: `kemiller2002/folio#17`. Reference evidence: `kemiller2002/resume` at `master` commit `ba786e4` (`index.html`, `developer.html`, `resume.css`, `resume.json`); see `EV-PRINT-2026-0006`.
+
+Folio must be able to reproduce the existing resume, its developer variant, and materially different professional profiles (CVs, speaker sheets, staff biographies, credentials sheets, capability statements, project histories, publication lists) without resume-specific public primitives. The IDs below preserve the intent recorded in issue #17; `FOLIO-RES-090` onward add verification, documentation, and ownership obligations discovered during implementation.
+
+### 27.1 Ownership and composition boundary
+
+- **FOLIO-RES-001 MUST** reproduce the current resume's information hierarchy and visual relationships using Folio.
+- **FOLIO-RES-002 MUST** support A4 with 10 mm margins and SHOULD validate Letter adaptation without silently changing content semantics.
+- **FOLIO-RES-003 MUST** preserve meaningful semantic/source order independently of the visual layout.
+- **FOLIO-RES-004 MUST** remain useful with JavaScript disabled once the consuming application has rendered the document content.
+- **FOLIO-RES-005 MUST NOT** make application data binding or resume schema part of Folio core.
+- **FOLIO-RES-006 MUST NOT** add `ef-print-resume`, `ef-print-job`, `ef-print-education`, `ef-print-employer`, or any other element whose meaning is a resume domain concept.
+- **FOLIO-RES-007 MUST** express the reusable professional-profile patterns as documented CSS recipes over semantic HTML unless a recipe demonstrably cannot express the layout contract (`DF-PRINT-2026-0004`).
+- **FOLIO-RES-008 MUST** keep content selection, filtering, sorting, variant choice (for example executive versus developer), and date formatting application-owned.
+
+### 27.2 Identity/contact header
+
+- **FOLIO-RES-010 MUST** support a compact identity header containing a dominant name/title region plus a contact region.
+- **FOLIO-RES-011 MUST** support stacked or wrapped contact values without overlap.
+- **FOLIO-RES-012 MUST** allow links and plain-text equivalents.
+- **FOLIO-RES-013 MUST** degrade cleanly on narrow screens while preserving the authored print layout.
+- **FOLIO-RES-014 SHOULD** support alternate alignment patterns through tokens/recipes rather than domain-specific elements.
+
+### 27.3 Dated entries
+
+- **FOLIO-RES-020 MUST** support repeated entries with primary identity metadata on the left and a date/date-range region aligned to the right.
+- **FOLIO-RES-021 MUST** support one or multiple titles/roles under or beside the organization.
+- **FOLIO-RES-022 MUST** support open-ended ranges such as Present.
+- **FOLIO-RES-023 MUST** handle long organization/title text without colliding with dates.
+- **FOLIO-RES-024 MUST** define fragmentation behavior so entry headings are not orphaned from the first meaningful line of entry content where the renderer can honor keep intent.
+- **FOLIO-RES-025 MUST** avoid requiring fixed grid coordinates that are specific to this resume.
+- **FOLIO-RES-026 MUST** keep the terminal date region on one line in print and wide screen layouts and let the primary region wrap instead.
+- **FOLIO-RES-027 SHOULD** let authors mark dates with `<time>` so machine-readable values do not depend on visual formatting.
+
+### 27.4 Accomplishment blocks
+
+- **FOLIO-RES-030 MUST** support compact accomplishment lists.
+- **FOLIO-RES-031 MUST** support an emphasized lead phrase followed by normal-weight explanatory text within one list item.
+- **FOLIO-RES-032 MUST** preserve native list semantics.
+- **FOLIO-RES-033 MUST** support dense vertical rhythm without relying on unreadably small text.
+- **FOLIO-RES-034 MUST** place a list's visible label before the list in source order rather than relying on visual reordering.
+
+### 27.5 Compact metadata rows
+
+- **FOLIO-RES-040 MUST** support rows such as project/institution/description/date where one region can grow and the terminal metadata remains aligned.
+- **FOLIO-RES-041 MUST** support inline separators such as hyphens, commas, middots, or other authored separators without moving meaningful punctuation into inaccessible visual-only content where it changes meaning.
+- **FOLIO-RES-042 MUST** wrap gracefully when the row cannot fit on one line.
+- **FOLIO-RES-043 SHOULD** provide a general recipe or primitive usable by resumes, credentials, publications, bibliographies, case studies, and project histories.
+
+### 27.6 Compact inline collections
+
+- **FOLIO-RES-050 MUST** support inline compact collections such as study areas and focus areas.
+- **FOLIO-RES-051 MUST** support configurable separators.
+- **FOLIO-RES-052 MUST** wrap naturally and remain readable when entries exceed one line.
+- **FOLIO-RES-053 MUST** preserve list semantics in source HTML when the content is logically a list.
+- **FOLIO-RES-054 MUST** support an inline label/value composition (for example `Focus Areas:` followed by the collection) using native description-list or heading semantics.
+
+### 27.7 Categorized dense grid
+
+- **FOLIO-RES-060 MUST** reproduce the categorized technology grid using responsive CSS without JavaScript layout.
+- **FOLIO-RES-061 MUST** allow a variable number of categories and entries.
+- **FOLIO-RES-062 MUST** support compact category headings and lists.
+- **FOLIO-RES-063 MUST** avoid clipping or overlap when category names or technology names are long.
+- **FOLIO-RES-064 MUST** define print fragmentation behavior for a category block.
+- **FOLIO-RES-065 MUST** collapse/reflow appropriately for narrow screen preview without changing the print-media contract.
+
+### 27.8 Pagination and keeps
+
+- **FOLIO-RES-070 MUST** support keep-together intent for small logical blocks.
+- **FOLIO-RES-071 MUST** support heading-with-next-content keep intent where practical.
+- **FOLIO-RES-072 MUST** record that keep behavior is renderer intent rather than an absolute guarantee when the block cannot fit.
+- **FOLIO-RES-073 MUST** detect missing/duplicated content across page fragmentation in deterministic PDF tests.
+- **FOLIO-RES-074 MUST NOT** introduce DOM measurement or manual repagination.
+
+### 27.9 Typography and density
+
+- **FOLIO-RES-080 MUST** permit a restrained professional typographic system equivalent to the existing Arial/Helvetica-based resume.
+- **FOLIO-RES-081 MUST** expose spacing/type tokens needed for dense professional documents.
+- **FOLIO-RES-082 MUST** keep hierarchy clear across h1-h5-equivalent semantic levels without requiring invalid heading structure.
+- **FOLIO-RES-083 MUST** support emphasized inline lead text and italic/secondary role text.
+- **FOLIO-RES-084 MUST** remain legible in print and not solve overflow by arbitrary global font shrinking.
+
+### 27.10 Fixtures, verification, and documentation
+
+- **FOLIO-RES-090 MUST** provide canonical fixture `RESUME-01` reproducing the reference `index.html` rendering, including its rendered text, section order, and A4/10 mm page contract.
+- **FOLIO-RES-091 MUST** provide canonical fixture `RESUME-02` reproducing the reference `developer.html` composition with the same recipe vocabulary as `RESUME-01`.
+- **FOLIO-RES-092 MUST** provide at least one generalized professional-profile fixture that uses different content, section types, and person to prove the recipes are not hard-coded to the reference resume.
+- **FOLIO-RES-093 MUST** compare each reproduction fixture against a committed text snapshot of the reference PDF so omitted or duplicated words are detected.
+- **FOLIO-RES-094 MUST** verify A4 page size, 10 mm content bounds, no horizontal overflow, header non-overlap, date alignment, date/heading non-collision, lead-phrase emphasis, grid grouping, and Letter adaptation in deterministic Chromium.
+- **FOLIO-RES-095 MUST** verify narrow-screen preview at 320, 390, and 430 CSS pixels without page-level horizontal overflow, and MUST verify that print media restores the authored layout.
+- **FOLIO-RES-096 MUST** record reference defects (application defects in the reference, not Folio behavior) separately from reproduction evidence and MUST NOT reproduce them in the developer fixture when they are clearly data-binding errors.
+- **FOLIO-RES-097 MUST** document the Resume / Professional Profile family on the Folio site with rendered examples, semantic source, recipes used, page dimensions, capability tier, renderer limitations, and mobile behavior.
+- **FOLIO-RES-098 MUST** document every public recipe with its allowed structure, tokens, fragmentation behavior, capability tier, and at least three examples, matching the obligation for public elements.
+- **FOLIO-RES-099 MUST** treat Chromium-only page-box decoration (for example `@page` borders used by the reference as a page frame) as consumer styling at P2, not as a portable Folio guarantee.
+
+## 28. Object metadata and diagram/workflow print projection
+
+The detailed cross-cutting contract is defined in `docs/requirements/OBJECT-METADATA-AND-DIAGRAM-PRINT.md`.
+
+### 28.1 Object metadata
+
+- **EPC-OBJMETA-001 MUST** allow printable objects/compositions to carry consumer-supplied descriptive metadata.
+- **EPC-OBJMETA-002 MUST** preserve stable consumer object IDs/references when supplied.
+- **EPC-OBJMETA-003 MUST** keep metadata independent from pagination, geometry, visual color, and DOM position.
+- **EPC-OBJMETA-004 MUST** distinguish source-only, rendered, export/provenance, and accessibility metadata.
+- **EPC-OBJMETA-005 MUST** default unknown custom metadata to non-rendered/non-exported unless explicitly promoted by the consumer.
+- **EPC-OBJMETA-006 MUST NOT** serialize secrets or suppressed data through custom-element attributes, generated CSS, comments, hidden text, PDF metadata, diagnostics, or export manifests.
+- **EPC-OBJMETA-007 SHOULD** provide semantic metadata-list/detail recipes before introducing a new public custom element.
+- **EPC-OBJMETA-008 MUST** preserve label/value relationships and logical source order.
+
+### 28.2 Diagram/workflow projection
+
+- **EPC-OBJMETA-020 MUST** support consumer-provided diagram/workflow content through vector/semantic projection where practical.
+- **EPC-OBJMETA-021 MUST** leave graph topology, routing, workflow legality, and application/domain state outside Folio.
+- **EPC-OBJMETA-022 MUST** exclude Studio/editor chrome from ordinary output.
+- **EPC-OBJMETA-023 MUST** support fit-to-page and MUST NOT silently clip required diagram content.
+- **EPC-OBJMETA-024 SHOULD** support actual-size and multi-page tiling where the output contract warrants them.
+- **EPC-OBJMETA-025 MUST** keep fitting/tiling from rewriting graph geometry.
+- **EPC-OBJMETA-026 MUST** preserve labels, relationship labels, legend/key, selected rendered metadata, and non-color cues.
+
+### 28.3 Authored color
+
+- **EPC-OBJMETA-040 MUST** preserve eligible workflow/diagram fill, stroke/border, accent, and connector color in color-capable output.
+- **EPC-OBJMETA-041 MUST** keep color independent from semantic workflow status/type.
+- **EPC-OBJMETA-042 MUST NOT** infer Error/Approved/Warning/etc. from color.
+- **EPC-OBJMETA-043 MUST** support grayscale and backgrounds-disabled fallbacks in which workflow meaning remains understandable.
+- **EPC-OBJMETA-044 MUST** keep node boundaries and labels visible if background fills are suppressed.
+- **EPC-OBJMETA-045 SHOULD** retain connector category through labels, line styles, or markers when color disappears.
+- **EPC-OBJMETA-046 MUST** verify that selected authored colors do not make text/metadata illegible.
+
+### 28.4 Public primitive discipline
+
+- **EPC-OBJMETA-060 MUST** begin with existing `ef-print-figure`, `ef-print-layer`, layout primitives, semantic HTML, and Forma diagram presentation where sufficient.
+- **EPC-OBJMETA-061 MAY** add `ef-print-diagram` only after fixtures demonstrate a stable reusable print-layout need not covered adequately by existing primitives.
+- **EPC-OBJMETA-062 MUST** keep any new diagram print element passive, light-DOM, and useful before upgrade.
+- **EPC-OBJMETA-063 MUST** add site metadata and at least three examples for every newly public element.
+- **EPC-OBJMETA-064 MUST** test Letter, A4, color, grayscale, backgrounds-disabled, and deterministic Chromium output before promoting a diagram print contract.
+
+
+
+## 29. Journal and scholarly publication document family
+
+Work item: `kemiller2002/folio#28` (local work item `GH-28`). Decision: `DF-PRINT-2026-0005`. Hypothesis: `HY-PRINT-2026-0009`. Evidence: `EV-PRINT-2026-0007` (portable/P1/P2) and `EV-PRINT-2026-0008` (JOURNAL-ENHANCED-01 P3 comparison). Recipe guide: `docs/recipes/JOURNAL-PUBLICATION.md`.
+
+Folio must let a consumer produce a standalone scholarly article and a complete multi-article journal issue from ordinary semantic HTML plus existing Folio primitives and public recipes. Folio does not become a citation processor, a math typesetter, an editorial-workflow system, a DOI registrar, or a pagination engine. The IDs `FOLIO-JRN-001`..`249` preserve the intent recorded in issue #28; `FOLIO-JRN-250` onward add obligations discovered while implementing and probing renderers.
+
+### 29.1 Publication and issue model
+
+- **FOLIO-JRN-001 MUST** support a standalone scholarly/journal article.
+- **FOLIO-JRN-002 MUST** support a complete journal issue containing multiple articles.
+- **FOLIO-JRN-003 MUST** support issue-level metadata including journal title, subtitle, volume, issue number, publication date, ISSN/eISSN, publisher, edition/status, and optional issue DOI/identifier.
+- **FOLIO-JRN-004 MUST** support issue front matter including cover, masthead, editorial board, publisher/legal information, issue TOC, and optional introductory/editorial material.
+- **FOLIO-JRN-005 MUST** permit each article to start on a new page and SHOULD support recto-start intent as an enhanced capability.
+- **FOLIO-JRN-006 MUST** support article-local page and section styling without losing issue-level identity.
+- **FOLIO-JRN-007 MUST** support continuous issue pagination and SHOULD permit consumer-authored article page ranges.
+- **FOLIO-JRN-008 MUST** support special issues, supplements, proceedings-like issues, and themed collections without changing the core model.
+
+### 29.2 Article front matter
+
+- **FOLIO-JRN-020 MUST** support article type/category, title, subtitle, short/running title, authors, affiliations, correspondence information, author identifiers such as ORCID, and arbitrary consumer-defined metadata.
+- **FOLIO-JRN-021 MUST** support author-to-affiliation mapping without relying on visual order alone.
+- **FOLIO-JRN-022 MUST** support received/revised/accepted/published dates when supplied.
+- **FOLIO-JRN-023 MUST** support DOI, canonical URL, article identifier, citation string, copyright/license notice, and access/status labels.
+- **FOLIO-JRN-024 MUST** support abstract and structured abstract layouts.
+- **FOLIO-JRN-025 MUST** support keywords/key phrases.
+- **FOLIO-JRN-026 SHOULD** support graphical-abstract and highlights regions using existing figure/callout primitives.
+- **FOLIO-JRN-027 MUST** keep all front-matter data useful and readable when CSS or custom-element upgrade is unavailable.
+
+### 29.3 Scholarly body structure
+
+- **FOLIO-JRN-040 MUST** support conventional numbered and unnumbered article sections and subsections.
+- **FOLIO-JRN-041 MUST** support single-column and multi-column article bodies, including full-width material spanning columns where renderer evidence allows.
+- **FOLIO-JRN-042 MUST** support pull quotes, side notes, boxed methods/details, definitions, and supplementary callouts without changing source reading order.
+- **FOLIO-JRN-043 MUST** support quotations, lists, code, algorithms/pseudocode, mathematical content supplied by the consumer, and preformatted text.
+- **FOLIO-JRN-044 MUST** support acknowledgments, funding statements, conflict-of-interest declarations, ethics statements, data/code availability statements, author-contribution statements, appendices, and supplementary-material references.
+- **FOLIO-JRN-045 MUST NOT** invent or infer scholarly declarations from document content.
+
+### 29.4 Figures, tables, equations, and cross references
+
+- **FOLIO-JRN-060 MUST** support numbered figures and tables with captions, labels, attribution/source text, and optional notes.
+- **FOLIO-JRN-061 MUST** support wide figures/tables that span article columns.
+- **FOLIO-JRN-062 MUST** support landscape pages or sections for genuinely wide material rather than shrinking text below readable limits.
+- **FOLIO-JRN-063 MUST** support continued multi-page tables and repeated table headers according to renderer capability.
+- **FOLIO-JRN-064 MUST** support numbered equations/formula blocks supplied as semantic/math markup or consumer-rendered content.
+- **FOLIO-JRN-065 MUST** support stable IDs/anchors for sections, figures, tables, equations, notes, and references.
+- **FOLIO-JRN-066 MUST** support ordinary HTML cross-links between these targets.
+- **FOLIO-JRN-067 MAY** show target page numbers only under a validated renderer that supports them; Folio MUST NOT estimate them with JavaScript layout measurement.
+
+### 29.5 Citations and references
+
+- **FOLIO-JRN-080 MUST** support inline numeric citations, author-year citations, note-style citations, and consumer-defined citation markup without hard-coding one citation style.
+- **FOLIO-JRN-081 MUST** support ordered and unordered reference/bibliography presentation.
+- **FOLIO-JRN-082 MUST** support hanging-indent bibliography layouts and long URLs/DOIs without overflow.
+- **FOLIO-JRN-083 MUST** support DOI/URL links that remain meaningful in screen/PDF output.
+- **FOLIO-JRN-084 MUST NOT** generate or validate bibliographic data in core. Citation processors such as CSL-based systems remain consumer responsibilities.
+- **FOLIO-JRN-085 SHOULD** provide style recipes for common visual bibliography patterns without claiming APA/Chicago/IEEE semantic correctness.
+
+### 29.6 Notes
+
+- **FOLIO-JRN-100 MUST** support authored in-flow notes/endnotes portably.
+- **FOLIO-JRN-101 MAY** support true bottom-of-page footnotes only at a capability level where the selected renderer provides validated behavior.
+- **FOLIO-JRN-102 MUST** preserve note backlinks/relationships in semantic screen HTML where supplied by the consumer.
+- **FOLIO-JRN-103 MUST NOT** simulate physical footnotes by DOM measuring and repagination.
+
+### 29.7 Running publication furniture
+
+- **FOLIO-JRN-120 MUST** support issue-level and article-level running header/footer intent.
+- **FOLIO-JRN-121 SHOULD** support journal name, volume/issue/date, short article title, author short form, article identifier, and page number as configurable running metadata.
+- **FOLIO-JRN-122 MUST** keep renderer-specific running strings or margin-box behavior explicitly capability-bound.
+- **FOLIO-JRN-123 MUST** support first-page article headers that differ from subsequent running pages.
+- **FOLIO-JRN-124 MUST** support suppression of running matter on covers, advertisements, separator pages, and other named profiles.
+
+### 29.8 Typography and journal style
+
+- **FOLIO-JRN-140 MUST** provide publication recipes/tokens suitable for dense long-form scholarly reading.
+- **FOLIO-JRN-141 MUST** support serif, sans-serif, and mixed typography through consumer-configurable tokens.
+- **FOLIO-JRN-142 MUST** provide robust styles for title hierarchy, author blocks, affiliations, abstract, keywords, captions, metadata, references, equations, and foot/endnotes.
+- **FOLIO-JRN-143 SHOULD** support drop caps, small caps, lead paragraphs, column rules, and other house-style features as optional presentation recipes.
+- **FOLIO-JRN-144 MUST** work with self-hosted/application-supplied fonts and robust fallbacks.
+- **FOLIO-JRN-145 MUST** remain usable in grayscale and with print backgrounds disabled.
+
+### 29.9 Accessibility and semantics
+
+- **FOLIO-JRN-160 MUST** preserve logical source/reading order regardless of column layout.
+- **FOLIO-JRN-161 MUST** preserve heading hierarchy and article landmarks.
+- **FOLIO-JRN-162 MUST** require captions/labels to remain associated with figures and tables.
+- **FOLIO-JRN-163 MUST** support meaningful link text for DOI/URL/cross-reference navigation.
+- **FOLIO-JRN-164 MUST** preserve language and direction metadata.
+- **FOLIO-JRN-165 MUST** treat tagged/accessible PDF output as a renderer capability that requires independent evidence, not as an automatic consequence of semantic HTML.
+
+### 29.10 Interchange and source format
+
+- **FOLIO-JRN-180 MUST** accept ordinary semantic HTML as the publication source.
+- **FOLIO-JRN-181 MUST NOT** require a proprietary Folio journal file format.
+- **FOLIO-JRN-182 SHOULD** document a canonical semantic HTML structure for issue and article composition so other systems can generate Folio-ready publications.
+- **FOLIO-JRN-183 SHOULD** document mapping guidance from structured scholarly sources such as JATS XML, Markdown plus metadata, or application domain models while keeping conversion outside Folio core.
+- **FOLIO-JRN-184 MUST** allow the resulting HTML document to be embedded directly into a normal web project and remain useful on screen.
+
+### 29.11 Screen/mobile preview
+
+- **FOLIO-JRN-200 MUST** provide a readable responsive screen representation of journal articles.
+- **FOLIO-JRN-201 MUST** collapse multi-column journal layouts appropriately on narrow screens without changing print layout.
+- **FOLIO-JRN-202 MUST** keep tables, equations, long references, identifiers, and code from causing page-level horizontal overflow at established Folio phone widths.
+- **FOLIO-JRN-203 MUST** preserve article navigation and cross-links in screen output.
+
+### 29.12 Full-issue composition
+
+- **FOLIO-JRN-220 MUST** support cover, inside cover/masthead, issue TOC, editorial/front matter, multiple articles, back matter, and back cover within one document.
+- **FOLIO-JRN-221 MUST** support per-article metadata and stable article boundaries inside a single issue.
+- **FOLIO-JRN-222 SHOULD** support section/division pages such as Research Articles, Reviews, Letters, Case Reports, or Proceedings sections.
+- **FOLIO-JRN-223 SHOULD** support advertisements or sponsor pages as ordinary consumer-authored named-page sections without giving Folio advertising/business semantics.
+- **FOLIO-JRN-224 MUST** permit issue-level branding/theme plus article-level layout variants.
+
+### 29.13 Validation and evidence
+
+- **FOLIO-JRN-240 MUST** add at least one substantial journal-article fixture and one full multi-article issue fixture.
+- **FOLIO-JRN-241 MUST** test Letter and A4 output.
+- **FOLIO-JRN-242 MUST** test long multi-page multi-column flow.
+- **FOLIO-JRN-243 MUST** test figures/tables/references that cross page and column boundaries.
+- **FOLIO-JRN-244 MUST** test first-page versus running-page furniture.
+- **FOLIO-JRN-245 MUST** test grayscale/background-disabled output.
+- **FOLIO-JRN-246 MUST** test 320px, 390px, and 430px screen widths.
+- **FOLIO-JRN-247 MUST** run Chromium/Firefox/WebKit portable checks and deterministic Chromium PDF evidence.
+- **FOLIO-JRN-248 SHOULD** include an enhanced-renderer experiment for true footnotes, running strings, target-page cross references, and scholarly float behavior before any P3 promises are made.
+- **FOLIO-JRN-249 MUST** add documentation-site examples for every new public recipe/component according to the normal Folio rules.
+
+### 29.14 Implementation obligations and capability boundary
+
+These obligations were added during implementation (`DF-PRINT-2026-0005`, Chromium 141 probe recorded in `EV-PRINT-2026-0007`).
+
+- **FOLIO-JRN-250 MUST** express the journal family as public recipes in the `ef-print-recipes` layer plus existing elements; it MUST NOT add `ef-print-journal`, `ef-print-article`, `ef-print-author`, `ef-print-abstract`, `ef-print-citation`, or any other element whose meaning is a scholarly domain concept.
+- **FOLIO-JRN-251 MUST** design publication recipes generically (article/chapter units, contributor lists, metadata lists, captions, equations, reference lists, endnotes, declaration groups, column spans) so reports, proceedings, books, manuals, and white papers can use them; recipe names MUST NOT require the word "journal".
+- **FOLIO-JRN-252 MUST** reuse existing recipes where they already express the contract: keywords use `.ef-labeled` plus `.ef-inline-list`; editorial boards use `.ef-category-grid`; first-page/in-flow running lines use `ef-print-header`/`ef-print-footer`; author notes use `ef-print-note`; TOCs use `ef-print-toc`.
+- **FOLIO-JRN-253 MUST** treat consumer-authored numbers (section, figure, table, equation, reference, and page-range labels) as authoritative text. Folio MUST NOT generate scholarly numbering with CSS counters in core, because generated numbers can disagree with authored cross-reference text.
+- **FOLIO-JRN-254 MUST** distinguish authored page metadata (TOC page values, article page ranges, citation strings) from physical renderer page counters in documentation and tests. Physical numbering is a renderer output; authored values are consumer data that the consumer regenerates after rendering.
+- **FOLIO-JRN-255 MUST** document that, in Chromium (P1/P2), per-article running heads are expressed by giving each article its own named page with authored static margin-box content, that continuous `counter(page)`/`counter(pages)` spans all named pages, and that this forces a page break at every article boundary.
+- **FOLIO-JRN-256 MUST** record that Chromium does not match `@page name:first` for the first page of a named-page group, does not implement `string-set`/`string()`, `target-counter()`, `float: footnote`, recto/verso page breaks, or `bleed`/`marks`; first-page *suppression* of article running heads, running strings, target-page references, true footnotes, recto starts, and bleed/crop marks are therefore P3-only. P1 first-page treatment is additive in-flow opening furniture.
+- **FOLIO-JRN-257 MUST** keep elements with a named `page` (for example landscape tables) outside multicolumn containers, because named pages inside a multicolumn formatting context are not honored.
+- **FOLIO-JRN-258 MUST** keep enhanced-renderer packages (for example Vivliostyle) out of Folio's runtime and devDependency graph until an accepted decision justifies an adapter; P3 experiments install them out of tree.
+- **FOLIO-JRN-259 MUST** keep equation numbers and figure/table labels in text, not only in generated content or images, so they survive copy, search, assistive technology, and PDF text extraction.
+- **FOLIO-JRN-260 MUST** provide canonical fixtures `JOURNAL-ARTICLE-01`, `JOURNAL-ISSUE-01`, and `JOURNAL-ENHANCED-01`; the `JOURNAL-PORTABLE-01` intent from issue #28 is satisfied by running the article and issue fixtures without JavaScript, without CSS, and under portable engines rather than by a separate copy of the source.
+
+| Capability | P0 portable | P1 Chromium margin boxes | P2 deterministic Chromium | P3 enhanced (experiment only) |
+| --- | --- | --- | --- | --- |
+| Article/issue semantics, front matter, abstracts, references, endnotes | yes | yes | yes | yes |
+| Multicolumn body, column spans, kept figures | native fragmentation | same | evidence-backed | same |
+| Named landscape pages | browser-dependent | yes | evidence-backed | yes |
+| Issue/article running heads | in-flow only | static per named page | evidence-backed | running strings |
+| First-page suppression of running heads | in-flow opening only | document first page only | same as P1 | `:nth()`/`first-except` |
+| Page X of Y, continuous across articles | no | yes | evidence-backed | yes |
+| Target-page cross references | authored text only | no | no | `target-counter()` |
+| True bottom-of-page footnotes | no (endnotes) | no | no | `float: footnote` |
+| Recto article starts, bleed, crop marks | no | no | no | renderer-dependent |
+| Tagged PDF | no claim | no claim | separate evidence (`EX-PRINT-2026-0007`) | renderer-dependent |
+
+## 30. Bounded sheets and adaptive fit
 
 The bounded-sheet profile is an explicit exception to ordinary flowing-document pagination. It exists for competition entries, forms, certificates, one-page summaries, labels, and other artifacts where fitting a known physical sheet is part of the document contract.
 

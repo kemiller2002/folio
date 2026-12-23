@@ -1,6 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { coreComponentMetadata } from "./core-component-metadata.mjs";
+import { recipeMetadata, profileFamily } from "./recipe-metadata.mjs";
+import { journalRecipeMetadata, journalFamily } from "./journal-recipe-metadata.mjs";
 
 const root = process.cwd();
 const output = path.join(root, "site-dist");
@@ -213,6 +215,7 @@ const components = {
         title: "Legal back matter",
         note: "Back-page content stays semantic and selectable rather than becoming a flattened image.",
         html: `<ef-print-document>
+  <p>Distribution and handling notes follow on the closing page.</p>
   <ef-print-break page></ef-print-break>
   <ef-print-back-page>
     <div class="folio-back">
@@ -227,6 +230,7 @@ const components = {
         title: "Branded final statement",
         note: "Consumers can compose a quiet closing page without changing Folio internals.",
         html: `<ef-print-document>
+  <p>The closing statement follows on its own page.</p>
   <ef-print-break page></ef-print-break>
   <ef-print-back-page>
     <div class="folio-back">
@@ -463,12 +467,12 @@ const components = {
       }
     ]
   },
-  "ef-print-security-record": {slug:"security-record",title:"Security Evidence Record",category:"Security",capability:"P0 portable",maturity:"implemented",summary:"Tutela assessment record preserving posture, scope, unknowns and evidence.",caution:"A record reports scoped evidence; it does not certify general security.",examples:[{title:"Blocked assessment",note:"Unknowns remain visible.",html:`<ef-print-security-record><h1>Security Evidence Record</h1><p>Posture: BLOCKED</p></ef-print-security-record>`},{title:"Conditional assessment",note:"Conditions remain part of the printed record.",html:`<ef-print-security-record><h1>Security Evidence Record</h1><p>Posture: CONDITIONAL</p><p>Condition: complete authorization review.</p></ef-print-security-record>`},{title:"Scoped pass",note:"Scope is explicit rather than implying universal security.",html:`<ef-print-security-record><h1>Security Evidence Record</h1><p>Posture: PASS</p><p>Scope: invoice export workflow.</p></ef-print-security-record>`}]},
-  "ef-print-security-posture": {slug:"security-posture",title:"Security Posture",category:"Security",capability:"P0 portable",maturity:"implemented",summary:"Prints Tutela PASS, CONDITIONAL, BLOCKED or INDETERMINATE state.",caution:"Never interpret PASS as a general security guarantee.",examples:[{title:"Indeterminate",note:"Required evidence is incomplete.",html:`<ef-print-security-posture data-posture="INDETERMINATE"><strong>INDETERMINATE</strong></ef-print-security-posture>`},{title:"Conditional",note:"A qualified posture keeps its condition visible.",html:`<ef-print-security-posture data-posture="CONDITIONAL"><strong>CONDITIONAL</strong><p>Pending control verification.</p></ef-print-security-posture>`},{title:"Blocked",note:"A blocking posture is unmistakable in print.",html:`<ef-print-security-posture data-posture="BLOCKED"><strong>BLOCKED</strong><p>Required evidence is absent.</p></ef-print-security-posture>`}]},
-  "ef-print-security-invariant": {slug:"security-invariant",title:"Security Invariant",category:"Security",capability:"P0 portable",maturity:"implemented",summary:"Prints an invariant and its evidenced state.",caution:"Stable invariant IDs must be preserved.",examples:[{title:"Verified invariant",note:"Evidence is explicit.",html:`<ef-print-security-invariant id="SEC-INV-001"><h2>SEC-INV-001</h2><p>Verified</p></ef-print-security-invariant>`},{title:"Unverified invariant",note:"Unverified state remains explicit.",html:`<ef-print-security-invariant id="SEC-INV-002"><h2>SEC-INV-002</h2><p>Unverified</p></ef-print-security-invariant>`},{title:"Invariant with evidence",note:"Stable identity and evidence can be printed together.",html:`<ef-print-security-invariant id="SEC-INV-003"><h2>SEC-INV-003</h2><p>Verified by SEC-EVD-014.</p></ef-print-security-invariant>`}]},
-  "ef-print-security-evidence": {slug:"security-evidence",title:"Security Evidence",category:"Security",capability:"P0 portable",maturity:"implemented",summary:"Prints an evidence reference and provenance.",caution:"Sensitive evidence is redacted by default.",examples:[{title:"Evidence reference",note:"Reference remains traceable.",html:`<ef-print-security-evidence data-evidence-id="SEC-EVD-001">SEC-EVD-001</ef-print-security-evidence>`},{title:"Evidence with provenance",note:"A source remains visible without exposing sensitive payloads.",html:`<ef-print-security-evidence data-evidence-id="SEC-EVD-002"><strong>SEC-EVD-002</strong><p>Source: automated authorization test.</p></ef-print-security-evidence>`},{title:"Redacted evidence",note:"Sensitive material can be represented without disappearing from the record.",html:`<ef-print-security-evidence data-evidence-id="SEC-EVD-003"><strong>SEC-EVD-003</strong><p>Payload redacted; provenance retained.</p></ef-print-security-evidence>`}]},
-  "ef-print-security-unknown": {slug:"security-unknown",title:"Unknown Security Effect",category:"Security",capability:"P0 portable",maturity:"implemented",summary:"Makes unresolved security knowledge explicit in print.",caution:"Unknowns must not be visually suppressed.",examples:[{title:"Open unknown",note:"Shows evidence still required.",html:`<ef-print-security-unknown id="SEC-UNK-001"><h2>SEC-UNK-001</h2><p>Authorization behavior not established.</p></ef-print-security-unknown>`},{title:"Boundary unknown",note:"Unknown behavior at a system boundary remains explicit.",html:`<ef-print-security-unknown id="SEC-UNK-002"><h2>SEC-UNK-002</h2><p>Cross-service token propagation is not established.</p></ef-print-security-unknown>`},{title:"Evidence-needed unknown",note:"The record states what would resolve the uncertainty.",html:`<ef-print-security-unknown id="SEC-UNK-003"><h2>SEC-UNK-003</h2><p>Needs production-like replay evidence.</p></ef-print-security-unknown>`}]},
-  "ef-print-security-exception": {slug:"security-exception",title:"Security Exception",category:"Security",capability:"P0 portable",maturity:"implemented",summary:"Prints approved exception scope, controls and expiry.",caution:"Expired exceptions cannot satisfy a gate.",examples:[{title:"Active exception",note:"Expiry remains explicit.",html:`<ef-print-security-exception id="SEC-EXC-001"><h2>SEC-EXC-001</h2><p>Expires 1 Oct 2026</p></ef-print-security-exception>`},{title:"Compensating control",note:"Approved controls remain attached to the exception.",html:`<ef-print-security-exception id="SEC-EXC-002"><h2>SEC-EXC-002</h2><p>Control: manual approval on every export.</p><p>Expires 15 Oct 2026</p></ef-print-security-exception>`},{title:"Expired exception",note:"An expired exception stays visible and cannot silently satisfy a gate.",html:`<ef-print-security-exception id="SEC-EXC-003"><h2>SEC-EXC-003</h2><p>Status: expired</p><p>Expired 1 Sep 2026</p></ef-print-security-exception>`}]}
+  "ef-print-security-record": {"slug": "security-record", "title": "Security Evidence Record", "category": "Security", "capability": "P0 portable", "maturity": "implemented", "summary": "Tutela assessment record preserving posture, scope, unknowns and evidence.", "caution": "A record reports scoped evidence; it does not certify general security.", "examples": [{"title": "Blocked assessment", "note": "Unknowns remain visible.", "html": "<ef-print-security-record><h1>Security Evidence Record</h1><p>Posture: BLOCKED</p></ef-print-security-record>"}, {"title": "Scoped conditional record", "note": "Scope and subject reference stay beside the posture.", "html": "<ef-print-security-record data-assessment-id=\"TUTELA-EXAMPLE-002\">\n  <h1>Security Evidence Record</h1>\n  <dl><dt>Repository</dt><dd>example/payments-api</dd><dt>Subject ref</dt><dd><code>89ab01cd</code></dd></dl>\n  <p>Posture: CONDITIONAL. Limited to the stated scope and evidence.</p>\n</ef-print-security-record>"}, {"title": "Record with sections", "note": "Posture, unknowns and invariants compose inside one record.", "html": "<ef-print-security-record data-assessment-id=\"TUTELA-EXAMPLE-003\">\n  <h1>Security Evidence Record</h1>\n  <ef-print-security-posture data-posture=\"INDETERMINATE\"><h2>Release posture: INDETERMINATE</h2></ef-print-security-posture>\n  <ef-print-security-unknown id=\"SEC-UNK-004\"><h2>SEC-UNK-004</h2><p>Session revocation latency not measured.</p></ef-print-security-unknown>\n</ef-print-security-record>"}]},
+  "ef-print-security-posture": {"slug": "security-posture", "title": "Security Posture", "category": "Security", "capability": "P0 portable", "maturity": "implemented", "summary": "Prints Tutela PASS, CONDITIONAL, BLOCKED or INDETERMINATE state.", "caution": "Never interpret PASS as a general security guarantee.", "examples": [{"title": "Indeterminate", "note": "Required evidence is incomplete.", "html": "<ef-print-security-posture data-posture=\"INDETERMINATE\"><strong>INDETERMINATE</strong></ef-print-security-posture>"}, {"title": "Pass with scope statement", "note": "PASS is always printed with its scope limitation.", "html": "<ef-print-security-posture data-posture=\"PASS\">\n  <h2>Release posture: PASS</h2>\n  <p>This posture is limited to the stated scope and evidence. It is not a general claim that the system is secure.</p>\n</ef-print-security-posture>"}, {"title": "Blocked with subject", "note": "The blocked state names the subject it applies to.", "html": "<ef-print-security-posture data-posture=\"BLOCKED\">\n  <h2>Release posture: BLOCKED</h2>\n  <dl><dt>Subject ref</dt><dd><code>0123456789abcdef</code></dd></dl>\n</ef-print-security-posture>"}]},
+  "ef-print-security-invariant": {"slug": "security-invariant", "title": "Security Invariant", "category": "Security", "capability": "P0 portable", "maturity": "implemented", "summary": "Prints an invariant and its evidenced state.", "caution": "Stable invariant IDs must be preserved.", "examples": [{"title": "Verified invariant", "note": "Evidence is explicit.", "html": "<ef-print-security-invariant id=\"SEC-INV-001\"><h2>SEC-INV-001</h2><p>Verified</p></ef-print-security-invariant>"}, {"title": "Invariant with evidence", "note": "The evidence reference sits inside the invariant it supports.", "html": "<ef-print-security-invariant id=\"SEC-INV-002\" data-state=\"Verified\">\n  <h2>SEC-INV-002 — Verified</h2>\n  <p>Tenant data is never returned across organization boundaries.</p>\n  <ef-print-security-evidence data-evidence-id=\"SEC-EVD-002\">Evidence SEC-EVD-002</ef-print-security-evidence>\n</ef-print-security-invariant>"}, {"title": "Unverified invariant", "note": "A missing verification stays visible rather than implied.", "html": "<ef-print-security-invariant id=\"SEC-INV-003\" data-state=\"Unverified\">\n  <h2>SEC-INV-003 — Unverified</h2>\n  <p>Audit log entries are immutable after write. No evidence supplied.</p>\n</ef-print-security-invariant>"}]},
+  "ef-print-security-evidence": {"slug": "security-evidence", "title": "Security Evidence", "category": "Security", "capability": "P0 portable", "maturity": "implemented", "summary": "Prints an evidence reference and provenance.", "caution": "Sensitive evidence is redacted by default.", "examples": [{"title": "Evidence reference", "note": "Reference remains traceable.", "html": "<ef-print-security-evidence data-evidence-id=\"SEC-EVD-001\">SEC-EVD-001</ef-print-security-evidence>"}, {"title": "Evidence with provenance", "note": "Source and collection time are printed with the reference.", "html": "<ef-print-security-evidence data-evidence-id=\"SEC-EVD-003\">\n  <p><strong>SEC-EVD-003</strong> — dependency audit report</p>\n  <p>Collected 2026-09-20 from CI run 4812.</p>\n</ef-print-security-evidence>"}, {"title": "Redacted evidence", "note": "Sensitive content is withheld while the reference stays traceable.", "html": "<ef-print-security-evidence data-evidence-id=\"SEC-EVD-004\">\n  <p><strong>SEC-EVD-004</strong> — penetration test finding detail</p>\n  <p>Content redacted; available to authorized reviewers by reference.</p>\n</ef-print-security-evidence>"}]},
+  "ef-print-security-unknown": {"slug": "security-unknown", "title": "Unknown Security Effect", "category": "Security", "capability": "P0 portable", "maturity": "implemented", "summary": "Makes unresolved security knowledge explicit in print.", "caution": "Unknowns must not be visually suppressed.", "examples": [{"title": "Open unknown", "note": "Shows evidence still required.", "html": "<ef-print-security-unknown id=\"SEC-UNK-001\"><h2>SEC-UNK-001</h2><p>Authorization behavior not established.</p></ef-print-security-unknown>"}, {"title": "Unknown with required evidence", "note": "States what evidence would resolve it.", "html": "<ef-print-security-unknown id=\"SEC-UNK-002\">\n  <h2>SEC-UNK-002</h2>\n  <p>Effect of the new export endpoint on data residency is unknown.</p>\n  <p>Evidence required: storage-region trace for one export per region.</p>\n</ef-print-security-unknown>"}, {"title": "Several unknowns", "note": "Multiple unknowns list in order, none collapsed.", "html": "<section>\n  <h2>Unknown security effects</h2>\n  <ef-print-security-unknown id=\"SEC-UNK-003\"><h3>SEC-UNK-003</h3><p>Rate-limit bypass via batch API not tested.</p></ef-print-security-unknown>\n  <ef-print-security-unknown id=\"SEC-UNK-005\"><h3>SEC-UNK-005</h3><p>Key rotation impact on cached tokens not established.</p></ef-print-security-unknown>\n</section>"}]},
+  "ef-print-security-exception": {"slug": "security-exception", "title": "Security Exception", "category": "Security", "capability": "P0 portable", "maturity": "implemented", "summary": "Prints approved exception scope, controls and expiry.", "caution": "Expired exceptions cannot satisfy a gate.", "examples": [{"title": "Active exception", "note": "Expiry remains explicit.", "html": "<ef-print-security-exception id=\"SEC-EXC-001\"><h2>SEC-EXC-001</h2><p>Expires 1 Oct 2026</p></ef-print-security-exception>"}, {"title": "Exception with compensating control", "note": "Scope and control are printed with the approval.", "html": "<ef-print-security-exception id=\"SEC-EXC-002\">\n  <h2>SEC-EXC-002</h2>\n  <p>Scope: legacy SFTP ingest only.</p>\n  <p>Compensating control: IP allow-list and daily key audit.</p>\n  <p>Approved by security review board; expires 15 Dec 2026.</p>\n</ef-print-security-exception>"}, {"title": "Expired exception", "note": "An expired exception is shown as not satisfying the gate.", "html": "<ef-print-security-exception id=\"SEC-EXC-003\" data-state=\"expired\">\n  <h2>SEC-EXC-003 — Expired</h2>\n  <p>Expired 1 Aug 2026. Does not satisfy the release gate.</p>\n</ef-print-security-exception>"}]}
 };
 
 Object.assign(components, coreComponentMetadata);
@@ -494,6 +498,8 @@ function header(rootPath) {
       <a href="${rootPath}">Overview</a>
       <a href="${rootPath}#components">Components</a>
       <a href="${rootPath}reports/signal-results/">Report example</a>
+      <a href="${rootPath}profiles/">Profiles</a>
+      <a href="${rootPath}journals/">Journals</a>
       <a href="${rootPath}capabilities/">Capabilities</a>
       <a class="pill-link" href="${rootPath}agents/">Agent use</a>
     </nav>
@@ -527,6 +533,7 @@ function page(title, rootPath, body) {
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,650&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="${rootPath}assets/site.css">
+  <script type="module" src="${rootPath}assets/runtime.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -613,6 +620,249 @@ function componentPage(component) {
   </div>`);
 }
 
+const recipeFamilies = {
+  profiles: {label: "Profiles", heading: "Profile recipes", href: "profiles/"},
+  journals: {label: "Journals", heading: "Publication recipes", href: "journals/"}
+};
+const recipes = Object.entries({...recipeMetadata, ...journalRecipeMetadata})
+  .map(([name, recipe]) => ({ name, family: "profiles", ...recipe, demoSlug: `recipe-${recipe.slug}` }));
+const profileRecipes = recipes.filter(item => item.family === "profiles");
+const journalRecipes = recipes.filter(item => item.family === "journals");
+
+function recipeNav(active) {
+  return `<nav class="component-nav" aria-label="Folio recipe catalog"><div class="component-nav-inner">
+    ${Object.entries(recipeFamilies).map(([key, family]) => `<h2>${escapeHtml(family.heading)}</h2>
+    <ul>${recipes.filter(item => item.family === key).map(item => `<li><a href="../${item.slug}/"${item.slug === active ? ' aria-current="page"' : ""}>${escapeHtml(item.title)}</a></li>`).join("")}</ul>`).join("\n    ")}
+  </div></nav>`;
+}
+
+function recipeCards(list, prefix) {
+  return `<div class="component-grid">
+      ${list.map(item => `<article class="component-card">
+        <span class="category-label">${escapeHtml(item.selector)}</span>
+        <a href="${prefix}${item.slug}/"><h3>${escapeHtml(item.title)}</h3></a>
+        <p>${escapeHtml(item.summary)}</p>
+        <span class="status" data-status="current">${escapeHtml(item.capability)} · ${escapeHtml(item.maturity)}</span>
+      </article>`).join("")}
+    </div>`;
+}
+
+function recipePage(recipe) {
+  const rootPath = "../../";
+  const asDemo = { ...recipe, slug: recipe.demoSlug };
+  return page(recipe.title, rootPath, `<div class="docs-shell">
+    ${recipeNav(recipe.slug)}
+    <main class="component-main" id="main">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../">Folio</a><span>/</span><a href="../../${recipeFamilies[recipe.family].href}">${recipeFamilies[recipe.family].label}</a><span>/</span><span>${escapeHtml(recipe.title)}</span></nav>
+      <header class="component-header">
+        <span class="component-kicker">${escapeHtml(recipe.category)}</span>
+        <h1>${escapeHtml(recipe.title)}</h1>
+        <p class="lead">${escapeHtml(recipe.summary)}</p>
+        <div class="contract-grid">
+          <div class="contract-item"><span class="metric-label">Recipe</span><strong>${escapeHtml(recipe.selector)}</strong></div>
+          <div class="contract-item"><span class="metric-label">Capability</span><strong>${escapeHtml(recipe.capability)}</strong></div>
+          <div class="contract-item"><span class="metric-label">Maturity</span><strong>${escapeHtml(recipe.maturity)}</strong></div>
+          <div class="contract-item"><span class="metric-label">Pagination owner</span><strong>Browser / selected renderer</strong></div>
+        </div>
+      </header>
+      <div class="warning"><p><strong>Contract note.</strong> ${escapeHtml(recipe.caution)}</p></div>
+      <div class="examples">
+        ${recipe.examples.map((example, index) => exampleBlock(asDemo, example, index)).join("")}
+      </div>
+    </main>
+  </div>`);
+}
+
+function profileFamilyPage() {
+  const rootPath = "../";
+  return page("Resume and professional profile", rootPath, `<main id="main" class="capability-page">
+    <span class="eyebrow">Document family</span>
+    <h1>Resume and professional profile</h1>
+    <p class="lead">Resumes, CVs, speaker sheets, staff biographies, credentials sheets, capability statements, and publication lists built from semantic HTML plus Folio recipes. The application owns the content, its selection, and its order; Folio owns reusable layout contracts; the renderer owns pages.</p>
+
+    <div class="contract-grid">
+      <div class="contract-item"><span class="metric-label">New elements</span><strong>None</strong></div>
+      <div class="contract-item"><span class="metric-label">Recipes</span><strong>${profileRecipes.length} in the ef-print-recipes layer</strong></div>
+      <div class="contract-item"><span class="metric-label">Decision</span><strong>DF-PRINT-2026-0004</strong></div>
+      <div class="contract-item"><span class="metric-label">Reference</span><strong>kemiller2002/resume @ ba786e4</strong></div>
+    </div>
+
+    <h2>Examples</h2>
+    <div class="component-grid">
+      ${profileFamily.map(item => `<article class="component-card">
+        <span class="category-label">${escapeHtml(item.id)} · ${escapeHtml(item.page)}</span>
+        <a href="${item.slug}/"><h3>${escapeHtml(item.title)}</h3></a>
+        <p>${escapeHtml(item.summary)}</p>
+        <span class="status" data-status="current">${escapeHtml(item.capability)}</span>
+      </article>`).join("")}
+    </div>
+
+    <h2>Recipes</h2>
+    ${recipeCards(profileRecipes, "../recipes/")}
+
+    <h2>Why recipes instead of elements?</h2>
+    <p>Each pattern needs a different native host depending on meaning: an entry header is a <code>header</code>, a publication is an <code>li</code>, a focus-area line is a <code>dl</code>. A class contract carries the layout without replacing those semantics. Folio adds no <code>ef-print-resume</code>, <code>ef-print-job</code>, or <code>ef-print-education</code> element.</p>
+
+    <h2>What remains application-owned?</h2>
+    <p>The data schema, data binding, which entries and technologies appear, sort order, date formatting and the word “Present”, executive versus developer variants, page size choice, and visual identity.</p>
+  </main>`);
+}
+
+function profilePage(item) {
+  const rootPath = "../../";
+  const source = fs.readFileSync(path.join(root, item.fixture), "utf8");
+  return page(`${item.id} ${item.title}`, rootPath, `<main id="main" class="capability-page">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../">Folio</a><span>/</span><a href="../">Profiles</a><span>/</span><span>${escapeHtml(item.id)}</span></nav>
+    <span class="eyebrow">${escapeHtml(item.id)}</span>
+    <h1>${escapeHtml(item.title)}</h1>
+    <p class="lead">${escapeHtml(item.summary)}</p>
+
+    <div class="contract-grid">
+      <div class="contract-item"><span class="metric-label">Page</span><strong>${escapeHtml(item.page)}</strong></div>
+      <div class="contract-item"><span class="metric-label">Chromium pages</span><strong>${escapeHtml(item.pages)}</strong></div>
+      <div class="contract-item"><span class="metric-label">Capability</span><strong>${escapeHtml(item.capability)}</strong></div>
+      <div class="contract-item"><span class="metric-label">Canonical fixture</span><strong>${escapeHtml(item.fixture)}</strong></div>
+    </div>
+
+    <div class="print-preview report-preview">
+      <iframe src="./preview.html" title="${escapeHtml(item.id)} ${escapeHtml(item.title)} preview"></iframe>
+    </div>
+    <div class="example-actions">
+      <a href="./preview.html" target="_blank" rel="noopener">Open standalone preview</a>
+      <p class="preview-note">${escapeHtml(item.mobile)}</p>
+    </div>
+
+    <h2>Folio primitives and recipes used</h2>
+    <p>Elements: ${item.primitives.map(name => `<code>${escapeHtml(name)}</code>`).join(", ")}. Recipes: ${item.recipes.map(name => `<code>${escapeHtml(name)}</code>`).join(", ")}. Everything else is native HTML and consumer CSS.</p>
+
+    <h2>Renderer limitations</h2>
+    <div class="warning"><p><strong>Capability note.</strong> ${escapeHtml(item.limitations)}</p></div>
+
+    <h2>Mobile preview behavior</h2>
+    <p>${escapeHtml(item.mobile)}</p>
+
+    <details>
+      <summary>View semantic source</summary>
+      <pre><code>${escapeHtml(source)}</code></pre>
+    </details>
+  </main>`);
+}
+
+function journalFamilyPage() {
+  const rootPath = "../";
+  return page("Journal and scholarly publication", rootPath, `<main id="main" class="capability-page">
+    <span class="eyebrow">Document family</span>
+    <h1>Journal and scholarly publication</h1>
+    <p class="lead">Standalone scholarly articles and complete multi-article journal issues built from ordinary semantic HTML, existing Folio elements, and generic publication recipes. The consumer owns scholarly content, citations, numbering, identifiers, and editorial decisions; Folio owns reusable publication layout; the renderer owns pages.</p>
+
+    <div class="contract-grid">
+      <div class="contract-item"><span class="metric-label">New elements</span><strong>None</strong></div>
+      <div class="contract-item"><span class="metric-label">Publication recipes</span><strong>${journalRecipes.length} in the ef-print-recipes layer</strong></div>
+      <div class="contract-item"><span class="metric-label">Decision</span><strong>DF-PRINT-2026-0005</strong></div>
+      <div class="contract-item"><span class="metric-label">Requirements</span><strong>FOLIO-JRN-001 to 260</strong></div>
+    </div>
+
+    <h2>Examples</h2>
+    <div class="component-grid">
+      ${journalFamily.map(item => `<article class="component-card">
+        <span class="category-label">${escapeHtml(item.id)} · ${escapeHtml(item.page)}</span>
+        <a href="${item.slug}/"><h3>${escapeHtml(item.title)}</h3></a>
+        <p>${escapeHtml(item.summary)}</p>
+        <span class="status" data-status="current">${escapeHtml(item.capability)}</span>
+      </article>`).join("")}
+    </div>
+
+    <h2>What each part demonstrates</h2>
+    <div class="table-scroll" role="region" aria-label="Journal demonstration map" tabindex="0">
+    <table>
+      <thead><tr><th>Concern</th><th>Where to look</th><th>Contract</th></tr></thead>
+      <tbody>
+        <tr><td>Article front matter</td><td>JOURNAL-ARTICLE-01 opening page</td><td><code>.ef-article-header</code>, <code>.ef-authors</code>, <code>.ef-affiliations</code>, <code>.ef-meta-list</code>, <code>ef-print-note</code></td></tr>
+        <tr><td>Abstract and keywords</td><td>Structured abstract; keywords</td><td><code>.ef-abstract</code>; <code>.ef-labeled</code> + <code>.ef-inline-list</code></td></tr>
+        <tr><td>Multi-column text</td><td>Article body and references</td><td><code>ef-print-columns</code>, <code>.ef-longform</code>, <code>.ef-column-span</code></td></tr>
+        <tr><td>Figures and tables</td><td>Figures 1–2, Tables 1–2, Table A1</td><td><code>ef-print-figure</code>, <code>ef-print-table</code>, <code>.ef-caption</code>, named landscape page</td></tr>
+        <tr><td>Equation layout</td><td>Equations (1)–(3)</td><td><code>.ef-equation</code> with consumer MathML</td></tr>
+        <tr><td>Bibliography and notes</td><td>Numeric, author-year, and note-style references</td><td><code>.ef-reference-list</code>, <code>.ef-endnotes</code></td></tr>
+        <tr><td>Issue composition</td><td>JOURNAL-ISSUE-01</td><td><code>ef-print-title-page</code>, <code>ef-print-toc</code>, <code>.ef-category-grid</code>, <code>.ef-article</code>, <code>ef-print-section</code>, <code>ef-print-back-page</code></td></tr>
+        <tr><td>Mobile and screen version</td><td>Open either preview on a phone</td><td>Columns collapse at 48rem; metadata, equations, and justification adapt at 30rem; print is unchanged</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2>Renderer capability distinctions</h2>
+    <div class="table-scroll" role="region" aria-label="Journal renderer capabilities" tabindex="0">
+    <table>
+      <thead><tr><th>Capability</th><th>P0 portable</th><th>P1/P2 Chromium</th><th>P3 enhanced</th></tr></thead>
+      <tbody>
+        <tr><td>Semantics, front matter, abstracts, references, endnotes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+        <tr><td>Two-column body, column spans, kept figures</td><td>Native fragmentation</td><td>Fixture evidence</td><td>Yes</td></tr>
+        <tr><td>Article running heads</td><td>In-flow opening only</td><td>Static text per named page</td><td>Running strings</td></tr>
+        <tr><td>Suppress running head on an article's first page</td><td>No</td><td>Document first page only</td><td>Experimental (JOURNAL-ENHANCED-01)</td></tr>
+        <tr><td>Continuous Page X of Y across articles</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+        <tr><td>“See Figure 3 on page 7”</td><td>Authored text</td><td>No</td><td>Experimental target-counter()</td></tr>
+        <tr><td>Bottom-of-page footnotes</td><td>No — use endnotes</td><td>No</td><td>Experimental float: footnote</td></tr>
+        <tr><td>Recto starts, bleed, crop marks</td><td>No</td><td>No</td><td>Renderer-dependent</td></tr>
+        <tr><td>Tagged / accessible PDF</td><td>No claim</td><td>Separate evidence track</td><td>Renderer-dependent</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2>Publication recipes</h2>
+    ${recipeCards(journalRecipes, "../recipes/")}
+
+    <h2>Why recipes instead of journal elements?</h2>
+    <p>A title block is a <code>header</code>, an author list is an <code>ol</code>, metadata is a <code>dl</code>, an equation is a <code>figure</code> around <code>math</code>, a bibliography is a list. Class contracts carry the layout without replacing those semantics, and the same recipes serve reports, proceedings, books, and manuals. Folio adds no <code>ef-print-journal</code>, <code>ef-print-article</code>, or <code>ef-print-citation</code> element. Keywords reuse <code>.ef-labeled</code> and <code>.ef-inline-list</code>; editorial boards reuse <code>.ef-category-grid</code>; the issue contents reuse <code>ef-print-toc</code>.</p>
+
+    <h2>Authored values versus physical pages</h2>
+    <p>Section, figure, table, equation, and reference numbers, article page ranges, and contents page values are consumer-authored text. Physical page numbers come from the renderer's page counter. JOURNAL-ISSUE-01 records the renderer its contents values were set from, and its tests enforce them only on that renderer.</p>
+
+    <h2>What remains upstream?</h2>
+    <p>Citation processing (for example CSL), JATS or Markdown conversion, bibliographic validation, DOI registration, peer review, editorial workflow, and mathematics typesetting. See <code>docs/recipes/JOURNAL-PUBLICATION.md</code> for the canonical HTML structure and mapping guidance.</p>
+  </main>`);
+}
+
+function journalPage(item) {
+  const rootPath = "../../";
+  const source = fs.readFileSync(path.join(root, item.fixture), "utf8");
+  return page(`${item.id} ${item.title}`, rootPath, `<main id="main" class="capability-page">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../">Folio</a><span>/</span><a href="../">Journals</a><span>/</span><span>${escapeHtml(item.id)}</span></nav>
+    <span class="eyebrow">${escapeHtml(item.id)}</span>
+    <h1>${escapeHtml(item.title)}</h1>
+    <p class="lead">${escapeHtml(item.summary)}</p>
+
+    <div class="contract-grid">
+      <div class="contract-item"><span class="metric-label">Page</span><strong>${escapeHtml(item.page)}</strong></div>
+      <div class="contract-item"><span class="metric-label">Chromium pages</span><strong>${escapeHtml(item.pages)}</strong></div>
+      <div class="contract-item"><span class="metric-label">Capability</span><strong>${escapeHtml(item.capability)}</strong></div>
+      <div class="contract-item"><span class="metric-label">Canonical fixture</span><strong>${escapeHtml(item.fixture)}</strong></div>
+    </div>
+
+    <div class="warning"><p><strong>Fixture boundary.</strong> The journal, people, data, identifiers, and references are fictional. DOIs use the Crossref test prefix 10.5555 and do not resolve.</p></div>
+
+    <div class="print-preview report-preview">
+      <iframe src="./preview.html" title="${escapeHtml(item.id)} ${escapeHtml(item.title)} preview"></iframe>
+    </div>
+    <div class="example-actions">
+      <a href="./preview.html" target="_blank" rel="noopener">Open standalone preview</a>
+      <p class="preview-note">${escapeHtml(item.mobile)}</p>
+    </div>
+
+    <h2>Folio primitives and recipes used</h2>
+    <p>Elements: ${item.primitives.map(name => `<code>${escapeHtml(name)}</code>`).join(", ")}. Recipes: ${item.recipes.map(name => `<code>${escapeHtml(name)}</code>`).join(", ")}. Everything else is native HTML and consumer CSS.</p>
+
+    <h2>Renderer limitations</h2>
+    <div class="warning"><p><strong>Capability note.</strong> ${escapeHtml(item.limitations)}</p></div>
+
+    <h2>Mobile preview behavior</h2>
+    <p>${escapeHtml(item.mobile)}</p>
+
+    <details>
+      <summary>View semantic source</summary>
+      <pre><code>${escapeHtml(source)}</code></pre>
+    </details>
+  </main>`);
+}
+
 function capabilitiesPage() {
   const rootPath = "../";
   return page("Renderer capabilities", rootPath, `<main id="main" class="capability-page">
@@ -640,6 +890,8 @@ function capabilitiesPage() {
         <tr><td>Artwork layer</td><td>Accepted element-layer pattern</td><td>ART-01 validates that essential foreground content survives when page artwork is suppressed.</td></tr>
         <tr><td>Table primitive</td><td>Accepted wrapper contract</td><td>TABLE-01 validates long-table header repetition, row behavior, and named landscape output in controlled Chromium.</td></tr>
         <tr><td>Callout, figure, code, TOC, note</td><td>P0 core shipped</td><td>Cross-browser primitive contract plus generated mobile examples validate passive light-DOM/CSS behavior; enhanced placement remains capability-bound.</td></tr>
+        <tr><td>Publication recipes (journals, proceedings, books)</td><td>P0 recipes; running heads P1/P2</td><td>JOURNAL-ARTICLE-01 and JOURNAL-ISSUE-01 validate fragmentation, spans, landscape pages, and continuous counters in controlled Chromium; recipe contracts run in Chromium, Firefox, and WebKit.</td></tr>
+        <tr><td>Running strings, first-page suppression in named-page groups, target-page references, footnotes, recto starts</td><td>P3 experiment only</td><td>Chromium 141 does not implement them (EV-PRINT-2026-0007); JOURNAL-ENHANCED-01 compares an optional engine (EV-PRINT-2026-0008).</td></tr>
         <tr><td>Tagged/PDF-UA quality</td><td>Separate validation track</td><td>Semantic HTML is necessary but browser PDF tagging is not assumed.</td></tr>
       </tbody>
     </table>
@@ -771,6 +1023,9 @@ fs.mkdirSync(path.join(output, "demos"), { recursive: true });
 fs.mkdirSync(path.join(output, "agents"), { recursive: true });
 fs.mkdirSync(path.join(output, "capabilities"), { recursive: true });
 fs.mkdirSync(path.join(output, "reports", "signal-results"), { recursive: true });
+fs.mkdirSync(path.join(output, "recipes"), { recursive: true });
+fs.mkdirSync(path.join(output, "profiles"), { recursive: true });
+fs.mkdirSync(path.join(output, "journals"), { recursive: true });
 
 const registeredSet = new Set(uniqueRegistered);
 const metadataSet = new Set(Object.keys(components));
@@ -798,6 +1053,9 @@ for (const [name, component] of Object.entries(components)) {
 
 fs.copyFileSync(path.join(root, "site/site.css"), path.join(output, "assets/site.css"));
 fs.copyFileSync(path.join(root, "site/demo.css"), path.join(output, "assets/demo.css"));
+for (const file of ["runtime.js", "runtime-registry.js", "runtime-version.js"]) {
+  fs.copyFileSync(path.join(root, "src", file), path.join(output, "assets", file));
+}
 fs.copyFileSync(path.join(root, "src/styles/print.css"), path.join(output, "assets/folio-print.css"));
 fs.copyFileSync(path.join(root, "tests/fixtures/reports/signal-results.css"), path.join(output, "assets/signal-results.css"));
 const signalReportPreview = fs.readFileSync(path.join(root, "tests/fixtures/reports/signal-results.html"), "utf8")
@@ -806,6 +1064,60 @@ const signalReportPreview = fs.readFileSync(path.join(root, "tests/fixtures/repo
   .replace(/\s*<script type="module" src="\.\.\/\.\.\/\.\.\/src\/components\/register\.js"><\/script>/, "");
 fs.writeFileSync(path.join(output, "reports", "signal-results", "preview.html"), signalReportPreview);
 fs.writeFileSync(path.join(output, ".nojekyll"), "");
+
+for (const recipe of recipes) {
+  if (recipe.examples.length < 3) {
+    throw new Error(`${recipe.selector} recipe requires at least three documentation examples.`);
+  }
+  const recipeDir = path.join(output, "recipes", recipe.slug);
+  const demoDir = path.join(output, "demos", recipe.demoSlug);
+  fs.mkdirSync(recipeDir, { recursive: true });
+  fs.mkdirSync(demoDir, { recursive: true });
+  fs.writeFileSync(path.join(recipeDir, "index.html"), recipePage(recipe));
+  recipe.examples.forEach((example, index) => {
+    fs.writeFileSync(path.join(demoDir, `${index + 1}.html`), demoPage(recipe, example));
+  });
+}
+
+for (const stylesheet of new Set(profileFamily.map(item => item.stylesheet))) {
+  fs.copyFileSync(path.join(root, stylesheet), path.join(output, "assets", `profile-${path.basename(stylesheet)}`));
+}
+
+for (const item of profileFamily) {
+  const profileDir = path.join(output, "profiles", item.slug);
+  fs.mkdirSync(profileDir, { recursive: true });
+  const stylesheetName = path.basename(item.stylesheet);
+  const preview = fs.readFileSync(path.join(root, item.fixture), "utf8")
+    .replace('<link rel="stylesheet" href="../../../src/styles/print.css">', '<link rel="stylesheet" href="../../assets/folio-print.css">')
+    .replace(`<link rel="stylesheet" href="./${stylesheetName}">`, `<link rel="stylesheet" href="../../assets/profile-${stylesheetName}">`)
+    .replace(/\s*<script type="module" src="\.\.\/\.\.\/\.\.\/src\/components\/register\.js"><\/script>/, "");
+  if (preview.includes("../../../src/") || /<script\b/i.test(preview)) {
+    throw new Error(`${item.id} preview still references repository sources or scripts.`);
+  }
+  fs.writeFileSync(path.join(profileDir, "preview.html"), preview);
+  fs.writeFileSync(path.join(profileDir, "index.html"), profilePage(item));
+}
+fs.writeFileSync(path.join(output, "profiles", "index.html"), profileFamilyPage());
+
+for (const stylesheet of new Set(journalFamily.map(item => item.stylesheet))) {
+  fs.copyFileSync(path.join(root, stylesheet), path.join(output, "assets", `journal-${path.basename(stylesheet)}`));
+}
+
+for (const item of journalFamily) {
+  const journalDir = path.join(output, "journals", item.slug);
+  fs.mkdirSync(journalDir, { recursive: true });
+  const stylesheetName = path.basename(item.stylesheet);
+  const preview = fs.readFileSync(path.join(root, item.fixture), "utf8")
+    .replace('<link rel="stylesheet" href="../../../src/styles/print.css">', '<link rel="stylesheet" href="../../assets/folio-print.css">')
+    .replace(`<link rel="stylesheet" href="./${stylesheetName}">`, `<link rel="stylesheet" href="../../assets/journal-${stylesheetName}">`)
+    .replace(/\s*<script type="module" src="\.\.\/\.\.\/\.\.\/src\/components\/register\.js"><\/script>/, "");
+  if (preview.includes("../../../src/") || /<script\b/i.test(preview)) {
+    throw new Error(`${item.id} preview still references repository sources or scripts.`);
+  }
+  fs.writeFileSync(path.join(journalDir, "preview.html"), preview);
+  fs.writeFileSync(path.join(journalDir, "index.html"), journalPage(item));
+}
+fs.writeFileSync(path.join(output, "journals", "index.html"), journalFamilyPage());
 
 const ordered = uniqueRegistered.map(name => ({ name, ...components[name] }));
 const indexBody = `<main id="main">
@@ -850,6 +1162,21 @@ const indexBody = `<main id="main">
   </div>
 </section>
 
+<section class="content-section" id="recipes">
+  <div class="section-heading">
+    <div><span class="eyebrow">Recipes and document families</span><h2>Layout contracts without new tags.</h2></div>
+    <div class="button-row"><a class="button-link" href="profiles/">Resume and professional profile</a> <a class="button-link" href="journals/">Journal and scholarly publication</a></div>
+  </div>
+  <div class="component-grid">
+    ${recipes.map(item => `<article class="component-card" data-kind="recipe">
+      <span class="category-label">${escapeHtml(item.selector)}</span>
+      <a href="recipes/${item.slug}/"><h3>${escapeHtml(item.title)}</h3></a>
+      <p>${escapeHtml(item.summary)}</p>
+      <span class="status" data-status="current">${escapeHtml(item.capability)} · ${escapeHtml(item.maturity)}</span>
+    </article>`).join("")}
+  </div>
+</section>
+
 <section class="content-section">
   <div class="section-heading">
     <div><span class="eyebrow">Renderer profiles</span><h2>Portable does not mean identical.</h2></div>
@@ -883,6 +1210,12 @@ const manifest = {
   registeredElements: uniqueRegistered,
   runtime: "static-documentation-no-browser-script",
   reportExamples: ["signal-results"],
+  recipeCount: recipes.length,
+  recipeExampleCount: recipes.reduce((total, item) => total + item.examples.length, 0),
+  recipes: recipes.map(item => ({ selector: item.selector, slug: item.slug, demoSlug: item.demoSlug, title: item.title, capability: item.capability, maturity: item.maturity, examples: item.examples.length })),
+  profileExamples: profileFamily.map(item => ({ id: item.id, slug: item.slug, fixture: item.fixture, page: item.page })),
+  journalExamples: journalFamily.map(item => ({ id: item.id, slug: item.slug, fixture: item.fixture, page: item.page })),
+  recipeFamilies: Object.fromEntries(Object.keys(recipeFamilies).map(key => [key, recipes.filter(item => item.family === key).map(item => item.selector)])),
   components: ordered.map(item => ({
     element: item.name,
     slug: item.slug,

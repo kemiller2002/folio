@@ -12,6 +12,9 @@ on:
       - "package-lock.json"
       - "src/**"
       - "tests/**"
+      - "tools/diagram-projection.mjs"
+      - "tools/forma-icons.mjs"
+      - "tools/forma-icon-print.mjs"
       - ".github/workflows/print-experiments.yml"
   pull_request:
     paths:
@@ -19,6 +22,9 @@ on:
       - "package-lock.json"
       - "src/**"
       - "tests/**"
+      - "tools/diagram-projection.mjs"
+      - "tools/forma-icons.mjs"
+      - "tools/forma-icon-print.mjs"
       - ".github/workflows/print-experiments.yml"
   workflow_dispatch:
 
@@ -28,7 +34,13 @@ permissions:
 jobs:
   print-experiments:
     if: github.actor != 'github-actions[bot]'
-    runs-on: ubuntu-latest
+    # Pinned, not ubuntu-latest: the grayscale-PDF text assertion is an oracle over
+    # Ghostscript's pdfwrite output. ubuntu-latest became ubuntu-26.04 (Ghostscript
+    # 10.06) around 2026-10-22, and 10.06 detaches ligature glyphs ("fi", "ff") from
+    # their words in the re-encoded fonts, so "Fulfilment" extracts as "Ful fi lment".
+    # Ghostscript 10.02 (ubuntu-24.04) preserves them. Move this pin deliberately,
+    # together with a re-verified oracle, not by image drift (WI-0013).
+    runs-on: ubuntu-24.04
     env:
       PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
     steps:
@@ -43,7 +55,7 @@ jobs:
       - name: Install PDF inspection tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y poppler-utils
+          sudo apt-get install -y poppler-utils ghostscript
 
       - name: Install JavaScript test dependencies
         run: npm ci
@@ -59,7 +71,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: print-experiment-evidence
-          path: test-results/print-experiments/
+          path: |
+            test-results/print-experiments/
+            test-results/forma-icon-print/
           if-no-files-found: warn
 
       - name: Record dependency lock

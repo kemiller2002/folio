@@ -2,9 +2,9 @@
   "schemaVersion": "1.0.0",
   "protocolVersion": "1.0.0",
   "repository": "echelon-print-components",
-  "actor": "ros-bootstrap",
+  "actor": "claude-code",
   "startedAt": "2026-09-22T01:08:47.354Z",
-  "updatedAt": "2026-09-23T17:05:32.000Z",
+  "updatedAt": "2026-11-26T04:26:15Z",
   "baselineDirtyPaths": [],
   "workItems": [
     {
@@ -288,6 +288,1208 @@
         "EXE-20260923T170528378Z-d7cde504"
       ],
       "completedAt": "2026-09-23T17:05:32.000Z"
+    },
+    {
+      "id": "GH-17",
+      "type": "feature",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "requirements",
+          "path": "docs/requirements/PRINT-COMPONENTS-REQUIREMENTS.md"
+        },
+        {
+          "type": "implementation",
+          "path": "src/styles/print.css"
+        },
+        {
+          "type": "implementation",
+          "path": "tests/fixtures/profiles/resume-01.html"
+        },
+        {
+          "type": "implementation",
+          "path": "tests/fixtures/profiles/resume-02.html"
+        },
+        {
+          "type": "implementation",
+          "path": "tests/fixtures/profiles/profile-03.html"
+        },
+        {
+          "type": "implementation",
+          "path": "tools/recipe-metadata.mjs"
+        },
+        {
+          "type": "implementation",
+          "path": "tools/build-site.mjs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/run-profile-fixture-tests.mjs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/site-build.test.mjs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/run-site-browser-tests.mjs"
+        },
+        {
+          "type": "decision",
+          "path": "research/decisions/DF-PRINT-2026-0004--adopt-stylesheet-recipes-for-professional-profile-layout.md"
+        },
+        {
+          "type": "evidence",
+          "path": "research/evidence/EV-PRINT-2026-0006--resume-reference-reproduction-evidence.md"
+        },
+        {
+          "type": "documentation",
+          "path": "docs/recipes/PROFESSIONAL-PROFILE.md"
+        }
+      ],
+      "updatedAt": "2026-09-29T09:19:05.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20260929T085240816Z-724b7d31"
+      ],
+      "completedAt": "2026-09-29T09:19:05.000Z"
+    },
+    {
+      "id": "GH-18",
+      "type": "maintenance",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "tools/build-site.mjs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/site-build.test.mjs"
+        }
+      ],
+      "updatedAt": "2026-09-29T09:09:20.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20260929T090828786Z-ece2341c"
+      ],
+      "completedAt": "2026-09-29T09:09:20.000Z"
+    },
+    {
+      "id": "GH-19",
+      "type": "maintenance",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/styles/print.css"
+        },
+        {
+          "type": "tests",
+          "path": "tests/run-profile-fixture-tests.mjs"
+        }
+      ],
+      "updatedAt": "2026-09-29T10:25:16.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20260929T092121704Z-fff98c53"
+      ],
+      "completedAt": "2026-09-29T10:25:16.000Z"
+    },
+    {
+      "id": "FOLIO-GH-25",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "tools/diagram-projection.mjs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/run-diagram-projection-tests.mjs"
+        },
+        {
+          "type": "research-record",
+          "path": "research/evidence/EV-PRINT-2026-D1A7--studio-diagram-projection-print-evidence.md"
+        }
+      ],
+      "updatedAt": "2026-09-30T19:19:22.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20260930T181323783Z-0ef98734"
+      ],
+      "completedAt": "2026-09-30T19:19:22.000Z"
+    },
+    {
+      "id": "FOLIO-GH-21",
+      "type": "mechanical",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [],
+      "updatedAt": "2026-09-30T20:45:28.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20260930T204527857Z-e67e876c"
+      ],
+      "completedAt": "2026-09-30T20:45:28.000Z"
+    },
+    {
+      "id": "GH-24",
+      "type": "mechanical",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [],
+      "updatedAt": "2026-10-01T05:52:50.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261001T055250165Z-fcd4f04f"
+      ],
+      "completedAt": "2026-10-01T05:52:50.000Z"
+    },
+    {
+      "id": "GH-28",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/styles/print.css"
+        },
+        {
+          "type": "implementation",
+          "path": "docs/recipes/JOURNAL-PUBLICATION.md"
+        },
+        {
+          "type": "tests",
+          "path": "tests/run-journal-fixture-tests.mjs"
+        },
+        {
+          "type": "tests",
+          "path": "research/evidence/EV-PRINT-2026-0007--journal-fixture-portable-and-chromium-evidence.md"
+        }
+      ],
+      "updatedAt": "2026-10-01T13:18:41.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261001T120744237Z-61c0e5cd"
+      ],
+      "completedAt": "2026-10-01T13:18:41.000Z"
+    },
+    {
+      "id": "FOLIO-GH-28",
+      "type": "mechanical",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [],
+      "updatedAt": "2026-10-01T13:20:08.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261001T132008597Z-4d093dcb"
+      ],
+      "completedAt": "2026-10-01T13:20:08.000Z"
+    },
+    {
+      "id": "FOLIO-GH-33",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "docs/requirements/MACHINE-OPERABILITY.md"
+        },
+        {
+          "type": "tests",
+          "path": "tests/run-machine-operability-tests.mjs"
+        },
+        {
+          "type": "decision",
+          "path": "research/decisions/DF-PRINT-2026-0006--adopt-machine-operability-and-semantic-inspectability.md"
+        }
+      ],
+      "updatedAt": "2026-10-02T19:50:59.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261002T195059417Z-09ab1d2c"
+      ],
+      "completedAt": "2026-10-02T19:50:59.000Z"
+    },
+    {
+      "id": "FOLIO-GH-35",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "tools/machine-operability-audit.mjs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/machine-operability-audit.test.mjs"
+        },
+        {
+          "type": "documentation",
+          "path": "docs/MACHINE-OPERABILITY-AUDIT.md"
+        },
+        {
+          "type": "implementation",
+          "path": "contracts/machine-operability-catalog.json"
+        }
+      ],
+      "updatedAt": "2026-10-03T09:37:54.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261003T093754610Z-d59454c8"
+      ],
+      "completedAt": "2026-10-03T09:37:54.000Z"
+    },
+    {
+      "id": "WI-0002",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "limen.config.json"
+        },
+        {
+          "type": "implementation",
+          "path": ".echelon/limen.json"
+        },
+        {
+          "type": "tests",
+          "path": ".github/workflows/limen-verify.yml"
+        },
+        {
+          "type": "documentation",
+          "path": "README.md"
+        }
+      ],
+      "updatedAt": "2026-10-05T16:59:45Z",
+      "telemetryExecutionIds": [
+        "EXE-20261005T165855797Z-141d82c7"
+      ],
+      "completedAt": "2026-10-05T16:59:45Z"
+    },
+    {
+      "id": "WI-0003",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": ".echelon/limen.json"
+        },
+        {
+          "type": "tests",
+          "path": ".github/workflows/limen-verify.yml"
+        },
+        {
+          "type": "documentation",
+          "path": "README.md"
+        }
+      ],
+      "updatedAt": "2026-10-06T09:36:31Z",
+      "telemetryExecutionIds": [
+        "EXE-20261006T093557751Z-c9c3bfe8"
+      ],
+      "completedAt": "2026-10-06T09:36:31Z"
+    },
+    {
+      "id": "WI-0004",
+      "type": "mechanical",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": ".echelon/ros.json"
+        },
+        {
+          "type": "implementation",
+          "path": ".echelon/sde.json"
+        },
+        {
+          "type": "documentation",
+          "path": "AGENTS.md"
+        }
+      ],
+      "updatedAt": "2026-10-06T10:06:05.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261006T100303577Z-917fcdd2"
+      ],
+      "latestCheckpoint": {
+        "id": "8997fe5be000b0df834edc35",
+        "recordedAt": "2026-10-06T10:06:03.000Z",
+        "executionId": "EXE-20261006T100303577Z-917fcdd2",
+        "repository": "echelon-print-components",
+        "branch": "chore/praxis-ordo-current",
+        "commit": "c9b3a158a8d972ec05f35da67cd20f4e24673d64",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/folio"
+        },
+        "remoteBranch": "chore/praxis-ordo-current",
+        "remoteCommit": "c9b3a158a8d972ec05f35da67cd20f4e24673d64",
+        "summary": "Praxis 3.6.0 and Ordo 1.4.0 upgrades applied, verified and pushed",
+        "nextAction": "Complete WI-0004, open draft PR, merge on green CI",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-10-06T10:06:05.000Z"
+    },
+    {
+      "id": "WI-0005",
+      "type": "mechanical",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": ".echelon/ros.json"
+        },
+        {
+          "type": "documentation",
+          "path": "AGENTS.md"
+        },
+        {
+          "type": "implementation",
+          "path": ".echelon/sde.json"
+        }
+      ],
+      "updatedAt": "2026-10-06T12:22:51.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261006T122229999Z-e350fca5"
+      ],
+      "latestCheckpoint": {
+        "id": "86464456a904d2a00baa58e3",
+        "recordedAt": "2026-10-06T12:22:50.000Z",
+        "executionId": "EXE-20261006T122229999Z-e350fca5",
+        "repository": "echelon-print-components",
+        "branch": "chore/praxis-3.7.1",
+        "commit": "acd4b4c542dc7bd1fbe87dc5e09398eac9534f1d",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/folio"
+        },
+        "remoteBranch": "chore/praxis-3.7.1",
+        "remoteCommit": "acd4b4c542dc7bd1fbe87dc5e09398eac9534f1d",
+        "summary": "upgrade applied, verified, pushed",
+        "nextAction": "complete, PR",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-10-06T12:22:51.000Z"
+    },
+    {
+      "id": "WI-0006",
+      "type": "mechanical",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": ".echelon/toolchain.json"
+        },
+        {
+          "type": "implementation",
+          "path": ".echelon/sde.json"
+        },
+        {
+          "type": "tests",
+          "path": ".github/workflows/praxis-validation.yml"
+        }
+      ],
+      "updatedAt": "2026-10-06T13:58:23.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261006T135654199Z-df843a0f"
+      ],
+      "latestCheckpoint": {
+        "id": "cfc6bf1f6b45b77e65775d65",
+        "recordedAt": "2026-10-06T13:58:21.000Z",
+        "executionId": "EXE-20261006T135654199Z-df843a0f",
+        "repository": "echelon-print-components",
+        "branch": "chore/ordo-1.4.1",
+        "commit": "3721f1645b1a1f6fee50d638f90bb94ff6ceba6c",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/folio"
+        },
+        "remoteBranch": "chore/ordo-1.4.1",
+        "remoteCommit": "3721f1645b1a1f6fee50d638f90bb94ff6ceba6c",
+        "summary": "Ordo 1.4.1 applied, verified, pushed",
+        "nextAction": "complete, PR",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-10-06T13:58:23.000Z"
+    },
+    {
+      "id": "WI-0007",
+      "type": "mechanical",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": ".echelon/toolchain.json"
+        },
+        {
+          "type": "implementation",
+          "path": "conditor.json"
+        },
+        {
+          "type": "implementation",
+          "path": ".conditor/lock.json"
+        }
+      ],
+      "updatedAt": "2026-10-06T16:29:17.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261006T162628923Z-99fc2193"
+      ],
+      "latestCheckpoint": {
+        "id": "82f324b012805e13adf72f03",
+        "recordedAt": "2026-10-06T16:29:16.000Z",
+        "executionId": "EXE-20261006T162628923Z-99fc2193",
+        "repository": "echelon-print-components",
+        "branch": "final-sweep-372",
+        "commit": "46226e35b7c01cfcff57f02516bb6bb7ae28b9dd",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/folio"
+        },
+        "remoteBranch": "final-sweep-372",
+        "remoteCommit": "46226e35b7c01cfcff57f02516bb6bb7ae28b9dd",
+        "summary": "upgrades applied, Conditor adopted, verified, pushed",
+        "nextAction": "complete, PR",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-10-06T16:29:17.000Z"
+    },
+    {
+      "id": "WI-0008",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "conditor.json"
+        },
+        {
+          "type": "implementation",
+          "path": ".conditor/lock.json"
+        },
+        {
+          "type": "implementation",
+          "path": ".conditor/authority/resolved-release-set.json"
+        },
+        {
+          "type": "implementation",
+          "path": ".echelon/toolchain.json"
+        },
+        {
+          "type": "tests",
+          "path": ".github/workflows/praxis-validation.yml"
+        }
+      ],
+      "updatedAt": "2026-10-08T07:26:17.701Z",
+      "telemetryExecutionIds": [
+        "EXE-20261008T071718973Z-1e245ccf"
+      ],
+      "latestCheckpoint": {
+        "id": "f2f5ebe111abc7eb96347875",
+        "recordedAt": "2026-10-08T07:26:16.541Z",
+        "executionId": "EXE-20261008T071718973Z-1e245ccf",
+        "repository": "echelon-print-components",
+        "branch": "chore/ordo-1.5.0",
+        "commit": "c7e031fa9928a59c666c804d8bb779c5d794c2fc",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/folio"
+        },
+        "remoteBranch": "chore/ordo-1.5.0",
+        "remoteCommit": "c7e031fa9928a59c666c804d8bb779c5d794c2fc",
+        "summary": "conditor upgrade --current to echelon-current 1.2.0 (Ordo 1.4.2 -> 1.5.0) committed and pushed; local checks passed",
+        "nextAction": "Open the PR, get CI green and merge",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-10-08T07:26:17.701Z",
+      "conclusion": "Ordo 1.5.0 through echelon-current 1.2.0; local checks passed (log: /tmp/claude-0/-home-user-praxis/7bcb3038-90cc-534e-8e5b-9be62aa1de8c/scratchpad/sweep/logs/folio.log)"
+    },
+    {
+      "id": "GH-45",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "tools/forma-icon-print.mjs"
+        },
+        {
+          "type": "implementation",
+          "path": "tools/forma-icons.mjs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/run-forma-icon-print-tests.mjs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/run-forma-icon-tests.mjs"
+        },
+        {
+          "type": "documentation",
+          "path": "docs/recipes/FORMA-ICONS.md"
+        }
+      ],
+      "updatedAt": "2026-10-08T12:00:58.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261008T114032514Z-0fe00183"
+      ],
+      "latestCheckpoint": {
+        "id": "3bb21e386b7f6e33389ead71",
+        "recordedAt": "2026-10-08T11:57:03.000Z",
+        "executionId": "EXE-20261008T114032514Z-0fe00183",
+        "stepId": "STEP-20261008T114036000Z-8ec99623",
+        "repository": "echelon-print-components",
+        "branch": "claude/forma-icon-system-handoff-6xlsyn",
+        "commit": "cf05a03d55c1a6cc5a1a78aaf71df5950df12a1a",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/folio"
+        },
+        "remoteBranch": "claude/forma-icon-system-handoff-6xlsyn",
+        "remoteCommit": "cf05a03d55c1a6cc5a1a78aaf71df5950df12a1a",
+        "summary": "Pinned Forma icon adapter wired into offline Letter/A4 PDF pipeline with FORMA-ICON-PRINT-01 evidence; pin unchanged at 0.4.1",
+        "nextAction": "Open draft PR, watch CI, complete GH-45 with evidence",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-10-08T12:00:58.000Z"
+    },
+    {
+      "id": "GH-45-PIN",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": ".conditor/authority/resolved-release-set.json"
+        },
+        {
+          "type": "implementation",
+          "path": "conditor.json"
+        },
+        {
+          "type": "implementation",
+          "path": ".conditor/lock.json"
+        },
+        {
+          "type": "tests",
+          "path": "tests/run-forma-icon-print-tests.mjs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/run-forma-icon-040-api-tests.mjs"
+        },
+        {
+          "type": "documentation",
+          "path": "docs/recipes/FORMA-ICONS.md"
+        }
+      ],
+      "updatedAt": "2026-10-09T00:29:35.219Z",
+      "telemetryExecutionIds": [
+        "EXE-20261008T142117351Z-6c5f14b3"
+      ],
+      "latestCheckpoint": {
+        "id": "fb7e6ded912f4258cb1cfece",
+        "recordedAt": "2026-10-09T00:29:31.903Z",
+        "executionId": "EXE-20261008T142117351Z-6c5f14b3",
+        "stepId": "STEP-20261009T002533262Z-1c4bd866",
+        "repository": "echelon-print-components",
+        "branch": "claude/forma-icon-system-handoff-6xlsyn",
+        "commit": "1a70ad7dddb94a104d9d210886810ee39fc24ebc",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/folio"
+        },
+        "remoteBranch": "claude/forma-icon-system-handoff-6xlsyn",
+        "remoteCommit": "1a70ad7dddb94a104d9d210886810ee39fc24ebc",
+        "summary": "Forma pinned to 0.5.0 via Conditor 0.8.1 and echelon-current 1.13.0; print suite proves icon vectors under the committed pin",
+        "nextAction": "Complete GH-45-PIN, push Praxis state, confirm CI and mark PR #50 ready",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "blockReason": "Forma 0.5.0 is published (v0.5.0, sha256 c4ad3ae525a85f55a9e9aec4f0e19c59b7f552cececb4224a0bbc3434f4f558f) but kemiller2002/echelon-registry at e9b8cf7 has no releases/forma/0.5.0.release.json and echelon-current 1.7.0 still selects Forma 0.4.1; Conditor moves a Forma project-binding only from a Registry resolved set, so the pin cannot be moved without forging authority",
+      "completedAt": "2026-10-09T00:29:35.219Z"
+    },
+    {
+      "id": "WI-0009",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": ".echelon/limen.json"
+        },
+        {
+          "type": "tests",
+          "path": ".github/workflows/limen-verify.yml"
+        }
+      ],
+      "updatedAt": "2026-10-09T00:02:46.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261009T000057566Z-a2f3babf"
+      ],
+      "latestCheckpoint": {
+        "id": "37bb0c37ee1a86e1350e437c",
+        "recordedAt": "2026-10-09T00:02:45.000Z",
+        "executionId": "EXE-20261009T000057566Z-a2f3babf",
+        "repository": "echelon-print-components",
+        "branch": "chore/limen-0.9.0",
+        "commit": "5f987240641bddd8234f20730fd6672a84f24aeb",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/folio"
+        },
+        "remoteBranch": "chore/limen-0.9.0",
+        "remoteCommit": "5f987240641bddd8234f20730fd6672a84f24aeb",
+        "summary": "Limen upgraded 0.7.1 -> 0.9.0; limen verify --strict and the repository checks pass locally",
+        "nextAction": "Merge the PR once every check on the head SHA passes",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-10-09T00:02:46.000Z",
+      "conclusion": "Limen upgraded 0.7.1 -> 0.9.0; limen verify --strict and the repository checks pass locally"
+    },
+    {
+      "id": "WI-0010",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "tests",
+          "path": "tests/run-forma-icon-tests.mjs"
+        },
+        {
+          "type": "implementation",
+          "path": "tools/forma-icons.mjs"
+        },
+        {
+          "type": "documentation",
+          "path": "docs/recipes/FORMA-ICONS.md"
+        }
+      ],
+      "updatedAt": "2026-10-09T00:31:13.094Z",
+      "telemetryExecutionIds": [
+        "EXE-20261009T003034937Z-7e5f4342"
+      ],
+      "latestCheckpoint": {
+        "id": "0db7d4bfad1a40ce2e9a9bcc",
+        "recordedAt": "2026-10-09T00:31:10.483Z",
+        "executionId": "EXE-20261009T003034937Z-7e5f4342",
+        "repository": "echelon-print-components",
+        "branch": "claude/forma-icon-system-handoff-6xlsyn",
+        "commit": "03b6ebc89d0035687dbafd89a91b5f870d1acc3f",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/folio"
+        },
+        "remoteBranch": "claude/forma-icon-system-handoff-6xlsyn",
+        "remoteCommit": "03b6ebc89d0035687dbafd89a91b5f870d1acc3f",
+        "summary": "0.4.0 contract folded into the functional adapter suite; standalone copy removed",
+        "nextAction": "Complete WI-0010 and confirm PR #50 CI",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-10-09T00:31:13.094Z"
+    },
+    {
+      "id": "GH-54",
+      "type": "feature",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/styles/print.css"
+        },
+        {
+          "type": "implementation",
+          "path": "tests/run-ui-conformance.mjs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/ui-conformance-rules.test.mjs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/fixtures/conformance/adversarial-letter.html"
+        }
+      ],
+      "updatedAt": "2026-10-13T18:17:10.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261013T171932434Z-219a69fc"
+      ],
+      "latestCheckpoint": {
+        "id": "c761479ab945e6d46cf00fff",
+        "recordedAt": "2026-10-13T18:10:13.000Z",
+        "executionId": "EXE-20261013T171932434Z-219a69fc",
+        "repository": "echelon-print-components",
+        "branch": "feat/ui-conformance-print-2026-10",
+        "commit": "85f9032cf4f99f88a6eaad56e491b0c21b8fdfb7",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/folio"
+        },
+        "remoteBranch": "feat/ui-conformance-print-2026-10",
+        "remoteCommit": "85f9032cf4f99f88a6eaad56e491b0c21b8fdfb7",
+        "summary": "ULI conformance runner (print/PDF + site), adversarial fixtures, Folio print.css fixes (0.4.1), CI job ui-conformance committed and pushed",
+        "nextAction": "Complete GH-54, build registry, validate, commit Praxis state, open draft PR",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-10-13T18:17:10.000Z"
+    },
+    {
+      "id": "GH-54-ULI1",
+      "type": "feature",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "tests/conformance/print-rules.mjs"
+        },
+        {
+          "type": "implementation",
+          "path": "site/demo.css"
+        },
+        {
+          "type": "tests",
+          "path": "tests/ui-conformance-rules.test.mjs"
+        }
+      ],
+      "updatedAt": "2026-10-13T18:34:18.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261013T181926742Z-2d0e4062"
+      ],
+      "latestCheckpoint": {
+        "id": "95ab50a0c1bb7bd67e1cca9b",
+        "recordedAt": "2026-10-13T18:29:59.000Z",
+        "executionId": "EXE-20261013T181926742Z-2d0e4062",
+        "repository": "echelon-print-components",
+        "branch": "feat/ui-conformance-print-2026-10",
+        "commit": "685dd2a9a3455835347802141a13fb8bee5ca1ac",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/folio"
+        },
+        "remoteBranch": "feat/ui-conformance-print-2026-10",
+        "remoteCommit": "685dd2a9a3455835347802141a13fb8bee5ca1ac",
+        "summary": "Repinned ULI 1.0.0@8da8fbc, added L12 page-number and L13 offset checks, fixed cross-page hyphenation false FAIL from CI; pushed 685dd2a",
+        "nextAction": "Watch CI on 685dd2a, then complete GH-54-ULI1 and push Praxis state",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-10-13T18:34:18.000Z"
+    },
+    {
+      "id": "GH-54-EVID",
+      "type": "feature",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "tests/conformance/evidence.mjs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/ui-conformance-evidence.test.mjs"
+        }
+      ],
+      "updatedAt": "2026-10-13T18:50:36.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261013T184156787Z-fbfe36d3"
+      ],
+      "latestCheckpoint": {
+        "id": "d3fc30d79b3b6dafd2a95a71",
+        "recordedAt": "2026-10-13T18:50:35.000Z",
+        "executionId": "EXE-20261013T184156787Z-fbfe36d3",
+        "repository": "echelon-print-components",
+        "branch": "feat/ui-conformance-print-2026-10",
+        "commit": "fba1906315507f20573248ebb21737c6b728ee25",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/folio"
+        },
+        "remoteBranch": "feat/ui-conformance-print-2026-10",
+        "remoteCommit": "fba1906315507f20573248ebb21737c6b728ee25",
+        "summary": "Evidence document derived from results.json, validated against VE 1.0.0 schema in runner and tests; pushed",
+        "nextAction": "Complete GH-54-EVID, push Praxis state, confirm CI green",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-10-13T18:50:36.000Z"
+    },
+    {
+      "id": "INGEST-REQS-20261018",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "docs/requirements/DESIGN-BY-CONSTRUCTION.md"
+        },
+        {
+          "type": "tests",
+          "path": "docs/verification/requirements-ingestion-2026-10-18.md"
+        }
+      ],
+      "updatedAt": "2026-10-18T12:59:02.093Z",
+      "telemetryExecutionIds": [
+        "EXE-20261018T124842412Z-443641b9"
+      ],
+      "latestCheckpoint": {
+        "id": "36ebb6b581998f655c2ccf40",
+        "recordedAt": "2026-10-18T12:58:40.554Z",
+        "executionId": "EXE-20261018T124842412Z-443641b9",
+        "stepId": "STEP-20261018T124851176Z-5565d181",
+        "repository": "echelon-print-components",
+        "branch": "codex/ingest-outstanding-requirements-20261018",
+        "commit": "c8fd6538a0421ce5415f3f229d0b7ed1b0bcd5b3",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/folio.git"
+        },
+        "remoteBranch": "codex/ingest-outstanding-requirements-20261018",
+        "remoteCommit": "c8fd6538a0421ce5415f3f229d0b7ed1b0bcd5b3",
+        "summary": "Folio Design by Construction source ingested with canonical requirement and follow-up work",
+        "nextAction": "Complete the ingestion work item and open the review PR",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-10-18T12:59:02.093Z",
+      "conclusion": "All authorized source documents for this repository were canonically ingested; implementation requirements remain open."
+    },
+    {
+      "id": "PRAXIS-EXECUTIONS-COMPAT-20261018",
+      "type": "mechanical",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [],
+      "updatedAt": "2026-10-18T13:03:46.706Z",
+      "telemetryExecutionIds": [
+        "EXE-20261018T130141696Z-9ec17bdd"
+      ],
+      "latestCheckpoint": {
+        "id": "af54894c7b84cf23b0f9cc83",
+        "recordedAt": "2026-10-18T13:03:27.681Z",
+        "executionId": "EXE-20261018T130141696Z-9ec17bdd",
+        "repository": "echelon-print-components",
+        "branch": "codex/ingest-outstanding-requirements-20261018",
+        "commit": "499e469766ee27706b816aa91abc3fcacb074a9e",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/folio.git"
+        },
+        "remoteBranch": "codex/ingest-outstanding-requirements-20261018",
+        "remoteCommit": "499e469766ee27706b816aa91abc3fcacb074a9e",
+        "summary": "Aligned attribution policy with Praxis-managed execution state and verified pinned/current validators",
+        "nextAction": "Complete compatibility work and verify PR checks",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-10-18T13:03:46.706Z",
+      "conclusion": "Praxis-managed .ros/executions state is excluded from product attribution; pinned and current validator behavior was checked."
+    },
+    {
+      "id": "WI-0011",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "src/runtime.js"
+        },
+        {
+          "type": "tests",
+          "path": "tests/runtime-version.test.mjs"
+        },
+        {
+          "type": "requirement",
+          "path": "docs/requirements/RUNTIME-VERSION-REPORTING.md"
+        }
+      ],
+      "updatedAt": "2026-10-21T14:02:23.000Z",
+      "telemetryExecutionIds": [
+        "EXE-20261021T081649598Z-ebab413c"
+      ],
+      "latestCheckpoint": {
+        "id": "83de4969f4b04a50bfaed1ae",
+        "recordedAt": "2026-10-21T14:02:08.000Z",
+        "executionId": "EXE-20261021T081649598Z-ebab413c",
+        "stepId": "STEP-20261021T084114964Z-6d1babc9",
+        "repository": "echelon-print-components",
+        "branch": "feat/runtime-version-stamp",
+        "commit": "20598e28e1d6f39af5c6d8aa09ca31f504d954b4",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/folio.git"
+        },
+        "remoteBranch": "feat/runtime-version-stamp",
+        "remoteCommit": "20598e28e1d6f39af5c6d8aa09ca31f504d954b4",
+        "summary": "Folio 0.4.2 runtime registry, print-safe examples, requirements, and browser verification pushed",
+        "nextAction": "Review and merge the runtime version stamp pull request",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-10-21T14:02:23.000Z",
+      "conclusion": "Folio 0.4.2 reports its exact packaged version through ECHELON-RUNTIME-1 without entering print documents; browser verification passed in Chromium and WebKit."
+    },
+    {
+      "id": "WI-0012",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "tools/forma-icons.mjs"
+        },
+        {
+          "type": "tests",
+          "path": "tests/run-forma-icon-tests.mjs"
+        }
+      ],
+      "updatedAt": "2026-11-25T18:31:25.873Z",
+      "telemetryExecutionIds": [
+        "EXE-20261125T180042202Z-19ae0259"
+      ],
+      "latestCheckpoint": {
+        "id": "b67c6edc4876baf506d52651",
+        "recordedAt": "2026-11-25T18:31:23.815Z",
+        "executionId": "EXE-20261125T180042202Z-19ae0259",
+        "repository": "echelon-print-components",
+        "branch": "claude/vigila-implementation-jdeps1",
+        "commit": "1f47e540d409707918811db0747f372b8868367d",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/folio"
+        },
+        "remoteBranch": "claude/vigila-implementation-jdeps1",
+        "remoteCommit": "1f47e540d409707918811db0747f372b8868367d",
+        "summary": "echelon-current 1.42.0 upgrade, Limen 0.9.1, Forma 1.0.1 icon adapter and fixture committed and pushed",
+        "nextAction": "complete WI-0012, open draft PR",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-11-25T18:31:25.873Z"
+    },
+    {
+      "id": "WI-0013",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": ".github/workflows/print-experiments.yml"
+        },
+        {
+          "type": "tests",
+          "path": "tests/run-diagram-projection-tests.mjs"
+        }
+      ],
+      "updatedAt": "2026-11-25T20:55:24Z",
+      "telemetryExecutionIds": [
+        "EXE-20261125T204339523Z-83865cf9"
+      ],
+      "latestCheckpoint": {
+        "id": "38b685e63a9be9c7625a8f32",
+        "recordedAt": "2026-11-25T20:55:18Z",
+        "executionId": "EXE-20261125T204339523Z-83865cf9",
+        "repository": "echelon-print-components",
+        "branch": "claude/vigila-implementation-jdeps1",
+        "commit": "9a5fbcaf8c613ddc214a7c3ef49216638164b33e",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/folio"
+        },
+        "remoteBranch": "claude/vigila-implementation-jdeps1",
+        "remoteCommit": "9a5fbcaf8c613ddc214a7c3ef49216638164b33e",
+        "summary": "print-experiments pinned to ubuntu-24.04; Ghostscript 10.06 drift isolated; all PR #68 checks green at 9a5fbca",
+        "nextAction": "complete WI-0013 with CI evidence",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-11-25T20:55:24Z"
+    },
+    {
+      "id": "WI-0014",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "conditor.json"
+        },
+        {
+          "type": "tests",
+          "path": ".conditor/lock.json"
+        }
+      ],
+      "updatedAt": "2026-11-26T00:26:51Z",
+      "telemetryExecutionIds": [
+        "EXE-20261126T002225023Z-93b9679e"
+      ],
+      "latestCheckpoint": {
+        "id": "5a560a09793f7047e4b900f2",
+        "recordedAt": "2026-11-26T00:26:49Z",
+        "executionId": "EXE-20261126T002225023Z-93b9679e",
+        "repository": "echelon-print-components",
+        "branch": "claude/vigila-implementation-jdeps1",
+        "commit": "09da927cd4b2596e152291636b5437f160596fdc",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/folio"
+        },
+        "remoteBranch": "claude/vigila-implementation-jdeps1",
+        "remoteCommit": "09da927cd4b2596e152291636b5437f160596fdc",
+        "summary": "Conditor upgrade to echelon-current 1.43.0 applied (Praxis 3.26.0); site:check 9/9, praxis validate passed",
+        "nextAction": "Complete WI-0014 and open draft PR",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-11-26T00:26:51Z"
+    },
+    {
+      "id": "WI-0015",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": ".github/workflows/publish.yml"
+        },
+        {
+          "type": "tests",
+          "path": "tests/run-diagram-projection-tests.mjs"
+        }
+      ],
+      "updatedAt": "2026-11-26T03:14:17Z",
+      "telemetryExecutionIds": [
+        "EXE-20261126T031312392Z-ebc0b63a"
+      ],
+      "latestCheckpoint": {
+        "id": "87f87f778498e9f5f73f8b01",
+        "recordedAt": "2026-11-26T03:14:16Z",
+        "executionId": "EXE-20261126T031312392Z-ebc0b63a",
+        "repository": "echelon-print-components",
+        "branch": "claude/vigila-implementation-jdeps1",
+        "commit": "9d057e86dc2e4d6b5af28b2246219cbbc709650d",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/folio"
+        },
+        "remoteBranch": "claude/vigila-implementation-jdeps1",
+        "remoteCommit": "9d057e86dc2e4d6b5af28b2246219cbbc709650d",
+        "summary": "publish.yml pinned to ubuntu-24.04 and stable eligibility checks existing GitHub release bytes; committed and pushed",
+        "nextAction": "complete WI-0015, open draft PR",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-11-26T03:14:17Z"
+    },
+    {
+      "id": "WI-0016",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "package.json"
+        },
+        {
+          "type": "tests",
+          "path": "tests/runtime-version.test.mjs"
+        }
+      ],
+      "updatedAt": "2026-11-26T04:26:15Z",
+      "telemetryExecutionIds": [
+        "EXE-20261126T042054173Z-fce5ddbe"
+      ],
+      "latestCheckpoint": {
+        "id": "49ff594dfdaf5649b0943ea9",
+        "recordedAt": "2026-11-26T04:25:32Z",
+        "executionId": "EXE-20261126T042054173Z-fce5ddbe",
+        "repository": "echelon-print-components",
+        "branch": "claude/vigila-implementation-jdeps1",
+        "commit": "5ca6900ce11bf182c21477468b04384fabc4f986",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/folio"
+        },
+        "remoteBranch": "claude/vigila-implementation-jdeps1",
+        "remoteCommit": "5ca6900ce11bf182c21477468b04384fabc4f986",
+        "summary": "Version lifecycle hook regenerates runtime stamp; 0.4.3 bump; regression test; pushed 5ca6900",
+        "nextAction": "Open draft PR, confirm CI green, complete WI-0016 with evidence",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-11-26T04:26:15Z"
     }
   ]
 }

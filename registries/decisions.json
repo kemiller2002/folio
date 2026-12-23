@@ -71,23 +71,94 @@
     "updated": "2026-09-22"
   },
   {
-    "created": "2026-09-25",
+    "created_by_agent": "chatgpt",
+    "decision_date": "2026-09-25",
     "id": "DF-PRINT-2026-0004",
     "path": "research/decisions/DF-PRINT-2026-0004--adopt-bounded-sheets-and-finite-fit-profiles.md",
-    "related_documents": [
-      "research/evidence/EV-PRINT-2026-0008--state-fair-bounded-sheet-reference.md"
+    "related_evidence": [
+      "EV-PRINT-2026-0008"
     ],
+    "research_area": "print-components",
     "status": "accepted",
-    "superseded_by": [],
-    "supersedes": [],
     "tags": [
       "print",
       "bounded-sheet",
       "adaptive-fit",
       "state-fair"
     ],
-    "title": "Adopt bounded sheets with finite authored fit profiles",
+    "title": "Adopt bounded sheets with finite authored fit profiles"
+  },
+  {
+    "created": "2026-09-29",
+    "id": "DF-PRINT-2026-0004",
+    "path": "research/decisions/DF-PRINT-2026-0004--adopt-stylesheet-recipes-for-professional-profile-layout.md",
+    "related_documents": [
+      "research/evidence/EV-PRINT-2026-0006--resume-reference-reproduction-evidence.md",
+      "research/hypotheses/HY-PRINT-2026-0008--semantic-html-plus-stylesheet-recipes-reproduce-dense-professional-profiles.md",
+      "docs/recipes/PROFESSIONAL-PROFILE.md"
+    ],
+    "status": "accepted",
+    "superseded_by": [],
+    "supersedes": [],
+    "tags": [
+      "architecture",
+      "recipes",
+      "resume",
+      "professional-profile",
+      "public-api"
+    ],
+    "title": "Adopt stylesheet recipes, not domain elements, for professional-profile layout",
     "type": "decision-record",
-    "updated": "2026-09-25"
+    "updated": "2026-09-29"
+  },
+  {
+    "created": "2026-10-01",
+    "id": "DF-PRINT-2026-0005",
+    "path": "research/decisions/DF-PRINT-2026-0005--adopt-generic-publication-recipes-for-journal-and-scholarly-documents.md",
+    "related_documents": [
+      "research/decisions/DF-PRINT-2026-0004--adopt-stylesheet-recipes-for-professional-profile-layout.md",
+      "research/hypotheses/HY-PRINT-2026-0009--semantic-html-plus-publication-recipes-compose-scholarly-articles-and-issues.md",
+      "research/evidence/EV-PRINT-2026-0007--journal-fixture-portable-and-chromium-evidence.md",
+      "research/evidence/EV-PRINT-2026-0008--journal-enhanced-01-vivliostyle-comparison.md",
+      "docs/recipes/JOURNAL-PUBLICATION.md"
+    ],
+    "status": "accepted",
+    "superseded_by": [],
+    "supersedes": [],
+    "tags": [
+      "architecture",
+      "recipes",
+      "journal",
+      "scholarly",
+      "public-api",
+      "renderer-capability"
+    ],
+    "title": "Adopt generic publication recipes, not journal elements, for scholarly articles and issues",
+    "type": "decision-record",
+    "updated": "2026-10-01"
+  },
+  {
+    "created": "2026-10-02",
+    "id": "DF-PRINT-2026-0006",
+    "path": "research/decisions/DF-PRINT-2026-0006--adopt-machine-operability-and-semantic-inspectability.md",
+    "related_documents": [
+      "docs/requirements/MACHINE-OPERABILITY.md",
+      "docs/AGENT-USAGE.md",
+      "tests/run-machine-operability-tests.mjs"
+    ],
+    "status": "accepted",
+    "superseded_by": [],
+    "supersedes": [],
+    "tags": [
+      "architecture",
+      "machine-operability",
+      "semantics",
+      "automation",
+      "playwright",
+      "public-api"
+    ],
+    "title": "Adopt machine operability and semantic inspectability as public Folio contracts",
+    "type": "decision-record",
+    "updated": "2026-10-02"
   }
 ]

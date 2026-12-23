@@ -58,11 +58,86 @@ test("Folio site publishes the canonical Signal results report", async () => {
   await fs.access(path.join(site, "assets", "signal-results.css"));
 });
 
-test("generated Folio documentation contains no browser scripts", async () => {
+test("Folio site publishes every recipe with three standalone examples", async () => {
+  const manifest = JSON.parse(await fs.readFile(path.join(site, "site-manifest.json"), "utf8"));
+  const printCss = await fs.readFile(path.join(site, "assets", "folio-print.css"), "utf8");
+
+  assert.ok(manifest.recipeCount >= 8);
+  assert.equal(manifest.recipeExampleCount, manifest.recipeCount * 3);
+  for (const recipe of manifest.recipes) {
+    const page = await fs.readFile(path.join(site, "recipes", recipe.slug, "index.html"), "utf8");
+    assert.equal((page.match(/data-example/g) ?? []).length, 3, recipe.slug);
+    assert.ok(page.includes(recipe.selector), `${recipe.slug} names its selector`);
+    assert.ok(new RegExp(`\\${recipe.selector}[\\s>{\\[]`).test(printCss), `${recipe.selector} exists in the public stylesheet`);
+    for (let index = 1; index <= 3; index += 1) {
+      await fs.access(path.join(site, "demos", recipe.demoSlug, `${index}.html`));
+    }
+  }
+  assert.match(printCss, /@layer ef-print-foundation, ef-print-components, ef-print-recipes;/);
+});
+
+test("Folio site publishes the resume and professional-profile family", async () => {
+  const manifest = JSON.parse(await fs.readFile(path.join(site, "site-manifest.json"), "utf8"));
+  const family = await fs.readFile(path.join(site, "profiles", "index.html"), "utf8");
+
+  assert.deepEqual(manifest.profileExamples.map(item => item.id), ["RESUME-01", "RESUME-02", "PROFILE-03"]);
+  assert.match(family, /Resume and professional profile/);
+  assert.match(family, /DF-PRINT-2026-0004/);
+  assert.doesNotMatch(family, /<ef-print-resume|<ef-print-job|<ef-print-education/);
+  for (const item of manifest.profileExamples) {
+    const page = await fs.readFile(path.join(site, "profiles", item.slug, "index.html"), "utf8");
+    const preview = await fs.readFile(path.join(site, "profiles", item.slug, "preview.html"), "utf8");
+    for (const label of ["Folio primitives and recipes used", "Renderer limitations", "Mobile preview behavior", "View semantic source", "Capability", "Page"]) {
+      assert.ok(page.includes(label), `${item.id} page shows ${label}`);
+    }
+    assert.match(preview, new RegExp(`data-fixture="${item.id}"`));
+    assert.match(preview, /class="ef-row"/);
+    assert.match(preview, /\.\.\/\.\.\/assets\/folio-print\.css/);
+    assert.doesNotMatch(preview, /src\/styles|<script\b/i);
+  }
+});
+
+test("Folio site publishes the journal and scholarly publication family", async () => {
+  const manifest = JSON.parse(await fs.readFile(path.join(site, "site-manifest.json"), "utf8"));
+  const family = await fs.readFile(path.join(site, "journals", "index.html"), "utf8");
+
+  assert.deepEqual(manifest.journalExamples.map(item => item.id), ["JOURNAL-ARTICLE-01", "JOURNAL-ISSUE-01"]);
+  assert.match(family, /Journal and scholarly publication/);
+  assert.match(family, /DF-PRINT-2026-0005/);
+  for (const concern of ["Article front matter", "Multi-column text", "Figures and tables", "Equation layout", "Bibliography and notes", "Issue composition", "Mobile and screen version", "Renderer capability distinctions"]) {
+    assert.ok(family.includes(concern), `journal family page covers ${concern}`);
+  }
+  assert.doesNotMatch(family, /<ef-print-journal|<ef-print-article|<ef-print-citation/);
+  assert.ok(manifest.recipeFamilies.journals.length >= 13, "publication recipes are published");
+  for (const selector of manifest.recipeFamilies.journals) {
+    assert.ok(family.includes(selector), `journal family page lists ${selector}`);
+  }
+  for (const item of manifest.journalExamples) {
+    const page = await fs.readFile(path.join(site, "journals", item.slug, "index.html"), "utf8");
+    const preview = await fs.readFile(path.join(site, "journals", item.slug, "preview.html"), "utf8");
+    for (const label of ["Folio primitives and recipes used", "Renderer limitations", "Mobile preview behavior", "View semantic source", "Fixture boundary"]) {
+      assert.ok(page.includes(label), `${item.id} page shows ${label}`);
+    }
+    assert.match(preview, new RegExp(`data-fixture="${item.id}"`));
+    assert.match(preview, /class="ef-article"/);
+    assert.match(preview, /\.\.\/\.\.\/assets\/folio-print\.css/);
+    assert.match(preview, /\.\.\/\.\.\/assets\/journal-journal\.css/);
+    assert.doesNotMatch(preview, /src\/styles|<script\b/i);
+  }
+  await fs.access(path.join(site, "assets", "journal-journal.css"));
+});
+
+test("generated Folio documentation loads only the runtime diagnostic outside print previews", async () => {
   const files = await walk(site);
   for (const file of files.filter(file => file.endsWith(".html"))) {
     const html = await fs.readFile(file, "utf8");
-    assert.doesNotMatch(html, /<script\b/i, path.relative(site, file));
+    const scripts = html.match(/<script\b[^>]*><\/script>/gi) ?? [];
+    if (path.basename(file) === "index.html") {
+      assert.equal(scripts.length, 1, path.relative(site, file));
+      assert.match(scripts[0], /type="module" src="(?:(?:\.\.\/)|(?:\.\/))*assets\/runtime\.js"/);
+    } else {
+      assert.equal(scripts.length, 0, path.relative(site, file));
+    }
     assert.doesNotMatch(html, /\bon[a-z]+\s*=/i, path.relative(site, file));
   }
 });
@@ -91,6 +166,9 @@ test("site artifact contains actual Folio print CSS and Pages marker", async () 
   assert.match(printCss, /ef-print-sidebar/);
   await fs.access(path.join(site, "assets", "site.css"));
   await fs.access(path.join(site, "assets", "demo.css"));
+  await fs.access(path.join(site, "assets", "runtime.js"));
+  await fs.access(path.join(site, "assets", "runtime-registry.js"));
+  await fs.access(path.join(site, "assets", "runtime-version.js"));
 });
 
 
