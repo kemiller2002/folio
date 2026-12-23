@@ -27,7 +27,11 @@ Before creating or changing printable document UI:
 6. Keep source content useful when JavaScript is unavailable or the custom element has not upgraded.
 7. Prefer CSS/native browser pagination and fragmentation over DOM measurement.
 8. Use Limen/Ordo only for meaningful preview/configuration state, not physical pagination.
-9. Run print experiments and Folio site validation before claiming completion.
+9. Run print experiments, Folio site validation and `npm run ui:conformance` (`visual-engineering/UI-LAYOUT-INTERACTION@1.0.0`: ULI-L12 print preview and PDF including page numbers, ULI-L13 token-based offsets, ULI-A01..A10 site checks; see `tests/README.md`) before claiming completion.
+10. Preserve consumer-supplied object metadata only through an explicit visibility/transport policy; do not leak source-only metadata into print/PDF.
+11. When printing workflows/diagrams, preserve authored color where supported but ensure the same meaning survives grayscale and backgrounds-disabled output.
+12. Print Forma Studio diagrams through `tools/diagram-projection.mjs`. Call `inspectProjection` first, since the projection is untrusted input. Then call `planFit`, which never shrinks text below 7pt, and `composeDocument`, which embeds the markup verbatim inside `ef-print-figure`. Do not rewrite projection geometry or re-derive appearance from metadata.
+13. Print Forma icons only through `tools/forma-icons.mjs` and `tools/forma-icon-print.mjs`, from the Forma version the Conditor pin names. Author `<span data-ef-icon="name"></span>` references next to words that state the meaning; add `data-ef-icon-label` only when the icon itself is meaningful content. Never paste or redraw SVG geometry, never use an icon or colour as the only status signal, and never point the pin at an unpublished Forma release. See `docs/recipes/FORMA-ICONS.md`.
 
 ## Current public component surface
 
@@ -65,6 +69,23 @@ Recipes are public class contracts in the `ef-print-recipes` layer of `print.css
 - `.ef-dense` — compact rhythm and heading keep-with-next on the document root.
 
 Rules: never put an `.ef-inline-list` inside `<p>`; author meaningful punctuation as text; keep list labels before lists in source; keep page size, page frame, type scale, and content selection in consumer CSS/application code. Do not add resume/job/education elements. See `docs/recipes/PROFESSIONAL-PROFILE.md`.
+
+The publication recipes (`DF-PRINT-2026-0005`) serve journal articles and issues, proceedings, book chapters, reports, and manuals:
+
+- `.ef-longform` — document-root long-form rhythm (justified, hyphenated, indented; `p[data-lead]`, `p[data-dropcap]`);
+- `.ef-article` — article/chapter unit; `data-start="page"` or `"recto"` (recto is P3; browsers break to a new page);
+- `.ef-article-header` — opening front matter with `[data-kicker]`, `h1`, `[data-subtitle]`; spans columns;
+- `.ef-authors` / `.ef-affiliations` — contributor list with linked affiliation markers and `[data-orcid]`; affiliations with authored markers and IDs;
+- `.ef-meta-list` — `dl` of `div` groups for DOI, dates, licence, citation, ISSN (`data-layout="inline"` for compact lines);
+- `.ef-abstract` — plain or `data-variant="structured"` (run-in part headings);
+- `.ef-caption` — `[data-label]`, `[data-note]`, `[data-source]` for figures, tables, listings;
+- `.ef-equation` — `figure` around consumer MathML/SVG/HTML with an authored `(n)` figcaption;
+- `.ef-column-span` — full-width block inside multicolumn flow;
+- `.ef-reference-list` — hanging (author-year) or `data-style="numeric"` with authored `[data-marker]`;
+- `.ef-endnotes` — authored notes with `[data-backlink]`;
+- `.ef-declarations` — run-in funding/interests/contributions/data/ethics statements.
+
+Rules: write every number (sections, figures, tables, equations, references, page ranges, contents pages) as text; never generate scholarly numbering with CSS counters; never format, sort, or validate citations (CSL and conversion run upstream); never simulate footnotes or target-page numbers with JavaScript; reuse `.ef-labeled` + `.ef-inline-list` for keywords, `.ef-category-grid` for editorial boards, `ef-print-toc` (`[data-detail]` lines) for contents, and `ef-print-note` for author notes; keep named pages (landscape, per-article running heads) outside multicolumn containers. Do not add `ef-print-journal`, `ef-print-article`, `ef-print-author`, or other scholarly elements. See `docs/recipes/JOURNAL-PUBLICATION.md`.
 
 The Folio documentation generator fails if a newly registered public element lacks site metadata and three examples. Documentation examples must also remain usable at phone widths without changing the component's print-media contract.
 
@@ -120,6 +141,20 @@ Folio's public stylesheet is responsive on screens and keeps print behavior sepa
 - Do not introduce JavaScript solely for responsive behavior.
 - Do not change pagination semantics to make a screen preview fit.
 - If consumer content itself is intrinsically wide, such as a large data table, preserve the content and use an explicit contained scrolling or alternate screen presentation strategy rather than clipping it.
+
+## Machine operability
+
+Read `docs/requirements/MACHINE-OPERABILITY.md` before adding or changing document structure or interactive preview/configuration behavior.
+
+- Keep meaningful document content and relationships in semantic native HTML and inspectable light DOM.
+- Preserve consumer-supplied stable IDs and URL/hash targets. Do not substitute page position, CSS classes or renderer coordinates for identity.
+- Interactive preview/configuration actions follow the Forma machine-operability contract: role plus accessible name first, deterministic observable completion, and no coordinate-only, hover-only or pointer-only public action path.
+- Direct manipulation may be a convenience path, but meaningful state changes need a semantic non-coordinate equivalent in the consuming application/Limen layer.
+- Machine actors do not bypass application behavior, Ordo/domain legality, authorization or validation.
+- Playwright is the reference verifier. Folio does not expose a privileged automation runtime.
+- DOM conformance does not prove PDF accessibility; keep renderer/PDF evidence separate.
+
+Run `npm run test:machine` for the cross-browser semantic conformance suite. It is also part of `npm test`.
 
 ## Boundary ownership
 
@@ -179,7 +214,11 @@ Keep native table semantics. Wide print output needs an authored strategy such a
 
 ### ef-print-toc / ef-print-note
 
-Authored TOC page values and in-flow notes are portable. Automatic target-page counters, footnotes, bottom-of-page placement, and true sidenotes remain enhanced-renderer capabilities.
+Authored TOC page values and in-flow notes are portable. Automatic target-page counters, footnotes, bottom-of-page placement, and true sidenotes remain enhanced-renderer capabilities. Authored TOC page values are consumer data: regenerate them from a deterministic render and record which renderer produced them.
+
+### Journal running matter (Chromium P1/P2)
+
+Per-article running heads are static margin-box text on one named page per article; that forces a page break at each article boundary, and Chromium cannot suppress the head on an article's opening page (`@page name:first` is not matched). `counter(page)`/`counter(pages)` continue across named pages. In Chromium 141, `@page` specificity is not applied across stylesheets, and a captioned header-repeating table on a named page strands its caption; see `EV-PRINT-2026-0007` for workarounds.
 
 ## Adding a Folio component
 
@@ -195,7 +234,7 @@ When adding a registered public component:
 8. verify the documentation examples at narrow mobile widths as well as print media;
 9. run ROS attribution and validation.
 
-Adding or changing a public recipe carries the same obligations: capability/maturity metadata and three examples in the site generator, fixture evidence (`npm run test:profiles` for the profile recipes), and narrow-screen verification.
+Adding or changing a public recipe carries the same obligations: capability/maturity metadata and three examples in the site generator (`tools/recipe-metadata.mjs`, `tools/journal-recipe-metadata.mjs`), fixture evidence (`npm run test:profiles` for the profile recipes, `npm run test:journal` for the publication recipes), and narrow-screen verification.
 
 ## Documentation site
 
@@ -232,3 +271,18 @@ npm run site:test:browser
 ```
 
 The established print experiment suite remains the authority for PDF/browser output evidence.
+
+## Object metadata and workflow/diagram print
+
+Read `docs/requirements/OBJECT-METADATA-AND-DIAGRAM-PRINT.md`.
+
+- Printable objects may have descriptive metadata and stable external/object IDs.
+- Keep source-only metadata, rendered metadata, export/provenance metadata, and accessibility metadata separate.
+- Metadata remains consumer-owned. Folio does not infer domain meaning from it.
+- Do not store hidden secrets or suppressed values in custom-element attributes, generated CSS, comments, SVG metadata, or PDF diagnostics.
+- Workflow/diagram items may preserve authored fill, border/stroke, accent, connector, and safe foreground colors.
+- Color never becomes the semantic source of workflow status/type.
+- Use labels, shapes, line styles, markers, legends, or other non-color cues so output survives grayscale/background suppression.
+- Prefer vector/semantic diagram projection and a structured/textual equivalent.
+- Use content bounds plus fit-to-page/tiling rules; never rewrite graph geometry just to fit the page.
+- Graph topology, routing, execution, legality, and application state remain outside Folio.

@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "repository": "echelon-print-components",
-  "nextSeq": 1,
+  "nextSeq": 17,
   "items": [
     {
       "id": "GH-3",
@@ -130,6 +130,589 @@
       "createdBy": "agent:chatgpt",
       "source": "github-issue",
       "sourceReference": "https://github.com/kemiller2002/folio/issues/14"
+    },
+    {
+      "id": "GH-24",
+      "title": "Adopt Echelon release contract for Conditor distribution",
+      "description": null,
+      "tags": [
+        "distribution",
+        "registry",
+        "conditor"
+      ],
+      "priority": "high",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-10-01T05:52:49.579Z",
+      "updatedAt": "2026-10-01T05:52:50.000Z",
+      "createdBy": "agent:openai-chatgpt",
+      "source": "github-issue",
+      "sourceReference": "https://github.com/kemiller2002/folio/issues/24"
+    },
+    {
+      "id": "WI-0001",
+      "title": "Folio core: scope ef-print-title-page/section/back-page position:relative+isolation to pages containing ef-print-layer (:has) after reducing the Chromium 141 duplicated-border paint seen in JOURNAL-ISSUE-01 back cover; needs ART-01 regression evidence (GH-28 follow-up)",
+      "description": null,
+      "tags": [
+        "folio,print,chromium,gh-28"
+      ],
+      "priority": "medium",
+      "status": "captured",
+      "attachments": [],
+      "createdAt": "2026-10-01T12:33:28.653Z",
+      "updatedAt": "2026-10-01T12:33:28.653Z",
+      "createdBy": "unknown",
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "FOLIO-GH-28",
+      "title": "Attribute GH-28 journal family changes on PR #32 relative to main",
+      "description": null,
+      "tags": [
+        "folio,gh-28,attribution"
+      ],
+      "priority": "high",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-10-01T13:20:07.596Z",
+      "updatedAt": "2026-10-01T13:20:08.000Z",
+      "createdBy": "unknown",
+      "source": "github-issue",
+      "sourceReference": "https://github.com/kemiller2002/folio/issues/28"
+    },
+    {
+      "id": "FOLIO-GH-33",
+      "title": "Make Folio output and interactions machine-operable",
+      "description": null,
+      "tags": [
+        "folio,machine-operability,automation"
+      ],
+      "priority": "high",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-10-02T19:50:58.939Z",
+      "updatedAt": "2026-10-02T19:50:59.000Z",
+      "createdBy": "agent:openai-chatgpt",
+      "source": "github-issue",
+      "sourceReference": "https://github.com/kemiller2002/folio/issues/33"
+    },
+    {
+      "id": "FOLIO-GH-35",
+      "title": "Establish Folio machine-operability retrofit audit",
+      "description": null,
+      "tags": [
+        "folio,machine-operability,audit"
+      ],
+      "priority": "high",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-10-03T09:37:54.137Z",
+      "updatedAt": "2026-10-03T09:37:54.000Z",
+      "createdBy": "agent:openai-chatgpt",
+      "source": "github-issue",
+      "sourceReference": "https://github.com/kemiller2002/folio/issues/35"
+    },
+    {
+      "id": "WI-0002",
+      "title": "Upgrade Limen to 0.7.0 (@echelon-foundry/limen) and declare boundary notApplicable until an interactive preview engine exists",
+      "description": null,
+      "tags": [
+        "limen,dependencies"
+      ],
+      "priority": "medium",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-10-05T16:58:45.913Z",
+      "updatedAt": "2026-10-05T16:59:45Z",
+      "createdBy": "unknown",
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "WI-0003",
+      "title": "Upgrade Limen to 0.7.1 to match the echelon-current channel",
+      "description": null,
+      "tags": [],
+      "priority": "medium",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-10-06T09:35:48.340Z",
+      "updatedAt": "2026-10-06T09:36:31Z",
+      "createdBy": "unknown",
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "WI-0004",
+      "title": "Move Folio to the echelon-current toolchain: Praxis 3.6.0 (from ROS 3.1.4) and Ordo 1.4.0 (from SDE 1.3.0)",
+      "description": null,
+      "tags": [
+        "praxis",
+        "ordo",
+        "toolchain"
+      ],
+      "priority": "medium",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-10-06T10:02:59.208Z",
+      "updatedAt": "2026-10-06T10:06:05.000Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "WI-0005",
+      "title": "Move folio to Praxis 3.7.1 (ROS -> Praxis rename) and Ordo 1.4.0",
+      "description": null,
+      "tags": [
+        "praxis",
+        "ordo",
+        "toolchain"
+      ],
+      "priority": "medium",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-10-06T12:22:28.163Z",
+      "updatedAt": "2026-10-06T12:22:51.000Z",
+      "createdBy": "anthropic/claude-code",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "claude-opus-5-5",
+        "runtime": "claude-code"
+      },
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "WI-0006",
+      "title": "Move folio to Ordo 1.4.1",
+      "description": null,
+      "tags": [
+        "ordo",
+        "toolchain"
+      ],
+      "priority": "medium",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-10-06T13:56:33.382Z",
+      "updatedAt": "2026-10-06T13:58:23.000Z",
+      "createdBy": "anthropic/claude-code",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "WI-0007",
+      "title": "Move folio to Praxis 3.7.2, Ordo 1.4.2, Visual Engineering 1.0.1 and adopt Conditor",
+      "description": null,
+      "tags": [
+        "praxis",
+        "ordo",
+        "toolchain"
+      ],
+      "priority": "medium",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-10-06T16:26:28.117Z",
+      "updatedAt": "2026-10-06T16:29:17.000Z",
+      "createdBy": "anthropic/claude-code",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "claude-opus-5-5",
+        "runtime": "claude-code"
+      },
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "GH-45",
+      "title": "Integrate Forma icon assets into Folio print output",
+      "description": null,
+      "tags": [],
+      "priority": "high",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-10-08T06:48:41.866Z",
+      "updatedAt": "2026-10-08T12:00:58.000Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "automation",
+        "id": "github/github-actions",
+        "provider": "github",
+        "model": "unknown",
+        "runtime": "github-actions"
+      },
+      "source": "github-issue",
+      "sourceReference": "https://github.com/kemiller2002/folio/issues/45"
+    },
+    {
+      "id": "WI-0008",
+      "title": "Move folio to Ordo 1.5.0 via echelon-current 1.2.0 (conditor upgrade --current)",
+      "description": null,
+      "tags": [],
+      "priority": "medium",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-10-08T07:17:17.729Z",
+      "updatedAt": "2026-10-08T07:26:17.701Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "GH-45-PIN",
+      "title": "Move Folio's Forma pin to the published 0.5.0 icon release (GH-45 follow-up)",
+      "description": null,
+      "tags": [],
+      "priority": "high",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-10-08T14:21:09.975Z",
+      "updatedAt": "2026-10-09T00:29:35.219Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "github-issue",
+      "sourceReference": "https://github.com/kemiller2002/folio/issues/45"
+    },
+    {
+      "id": "WI-0009",
+      "title": "Upgrade Limen from 0.7.1 to 0.9.0 (echelon-current)",
+      "description": null,
+      "tags": [],
+      "priority": "medium",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-10-09T00:00:56.678Z",
+      "updatedAt": "2026-10-09T00:02:46.000Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "WI-0010",
+      "title": "Fold the Folio 0.4.0 forma-icons contract test into the functional adapter suite (GH-45 follow-up)",
+      "description": null,
+      "tags": [],
+      "priority": "high",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-10-09T00:30:30.035Z",
+      "updatedAt": "2026-10-09T00:31:13.094Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "github-issue",
+      "sourceReference": "https://github.com/kemiller2002/folio/issues/45"
+    },
+    {
+      "id": "GH-54",
+      "title": "Assess and adopt universal UI layout/action conformance (ULI 0.1.0/1.0.0) for Folio print/PDF and site previews",
+      "description": null,
+      "tags": [
+        "folio,ui-conformance,print,site"
+      ],
+      "priority": "high",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-10-13T17:19:31.358Z",
+      "updatedAt": "2026-10-13T18:17:10.000Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "github-issue",
+      "sourceReference": "https://github.com/kemiller2002/folio/issues/54"
+    },
+    {
+      "id": "GH-54-ULI1",
+      "title": "Repin Folio ULI conformance to UI-LAYOUT-INTERACTION@1.0.0 (visual-engineering 8da8fbc): map L12 page numbers / separate preview vs PDF and L13; keep folio#55 CI green (GH-54 follow-up)",
+      "description": null,
+      "tags": [
+        "folio,ui-conformance,print"
+      ],
+      "priority": "high",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-10-13T18:19:24.293Z",
+      "updatedAt": "2026-10-13T18:34:18.000Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "github-issue",
+      "sourceReference": "https://github.com/kemiller2002/folio/issues/54"
+    },
+    {
+      "id": "GH-54-EVID",
+      "title": "Emit visual-engineering 1.0.0 ui-conformance.schema.json evidence (print-ui) from results.json and validate it in tests/CI (GH-54 follow-up)",
+      "description": null,
+      "tags": [
+        "folio,ui-conformance,evidence"
+      ],
+      "priority": "high",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-10-13T18:41:54.581Z",
+      "updatedAt": "2026-10-13T18:50:36.000Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "github-issue",
+      "sourceReference": "https://github.com/kemiller2002/folio/issues/54"
+    },
+    {
+      "id": "INGEST-REQS-20261018",
+      "title": "Ingest outstanding Praxis requirement sources",
+      "description": "Claim and derive canonical requirements from Folio Design by Construction source; preserve provenance and keep implementation work separate.",
+      "tags": [
+        "requirements",
+        "ingestion"
+      ],
+      "priority": "high",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-10-18T12:48:41.469Z",
+      "updatedAt": "2026-10-18T12:59:02.093Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "openai/codex",
+        "provider": "openai",
+        "model": "unknown",
+        "runtime": "codex"
+      },
+      "source": "user",
+      "sourceReference": "2026-10-18 ingestion request"
+    },
+    {
+      "id": "FOLIO-DBC-001",
+      "title": "Implement Design by Construction for paged output",
+      "description": "Implement RQ-FOLIO-DBC-001 after shared design-contract compatibility is established.",
+      "tags": [
+        "requirements",
+        "implementation"
+      ],
+      "priority": "high",
+      "status": "captured",
+      "attachments": [],
+      "createdAt": "2026-10-18T12:53:20.121Z",
+      "updatedAt": "2026-10-18T12:53:20.121Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "openai/codex",
+        "provider": "openai",
+        "model": "unknown",
+        "runtime": "codex"
+      },
+      "source": "Praxis inbox",
+      "sourceReference": "INPUT-f29d2290b1bd31e4"
+    },
+    {
+      "id": "PRAXIS-EXECUTIONS-COMPAT-20261018",
+      "title": "Exclude Praxis-managed execution state from attribution",
+      "description": "Add .ros/executions/** to the existing managed-state ignore list so the pinned validator does not classify Praxis execution envelopes as product changes.",
+      "tags": [
+        "governance",
+        "compatibility"
+      ],
+      "priority": "high",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-10-18T13:01:40.650Z",
+      "updatedAt": "2026-10-18T13:03:46.706Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "openai/codex",
+        "provider": "openai",
+        "model": "unknown",
+        "runtime": "codex"
+      },
+      "source": "CI validation",
+      "sourceReference": "percepta/actions/runs/39129621742"
+    },
+    {
+      "id": "WI-0011",
+      "title": "Implement Folio runtime version registry and diagnostics",
+      "description": null,
+      "tags": [],
+      "priority": "medium",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-10-21T08:16:39.163Z",
+      "updatedAt": "2026-10-21T14:02:23.000Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "openai/codex",
+        "provider": "openai",
+        "model": "unknown",
+        "runtime": "codex"
+      },
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "WI-0012",
+      "title": "Upgrade to echelon-current 1.42.0 (praxis 3.7.2 -> 3.25.0, ordo 1.5.0 -> 1.20.0, limen 0.9.0 -> 0.9.1)",
+      "description": null,
+      "tags": [],
+      "priority": "medium",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-11-25T18:00:32.440Z",
+      "updatedAt": "2026-11-25T18:31:25.873Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "WI-0013",
+      "title": "Fix print-experiments CI failure: ubuntu-latest moved to 26.04 (Ghostscript 10.06) and grayscale PDF text extraction regressed; pin the job's runner",
+      "description": null,
+      "tags": [],
+      "priority": "medium",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-11-25T20:43:28.814Z",
+      "updatedAt": "2026-11-25T20:55:24Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "WI-0014",
+      "title": "Upgrade to echelon-current 1.43.0 (Praxis 3.26.0)",
+      "description": null,
+      "tags": [],
+      "priority": "medium",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-11-26T00:22:20.648Z",
+      "updatedAt": "2026-11-26T00:26:51Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "WI-0015",
+      "title": "Fix publish CI: pin runner to ubuntu-24.04 (Ghostscript 10.06 drift) and skip stable release cleanly when an existing GitHub release has different bytes",
+      "description": null,
+      "tags": [],
+      "priority": "medium",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-11-26T03:13:02.018Z",
+      "updatedAt": "2026-11-26T03:14:17Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "manual",
+      "sourceReference": null
+    },
+    {
+      "id": "WI-0016",
+      "title": "Publish workflow main snapshot fails: npm version leaves src/runtime-version.js stale before prepack check",
+      "description": null,
+      "tags": [],
+      "priority": "medium",
+      "status": "complete",
+      "attachments": [],
+      "createdAt": "2026-11-26T04:20:39.787Z",
+      "updatedAt": "2026-11-26T04:26:15Z",
+      "createdBy": "unknown",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "anthropic/claude-code",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "manual",
+      "sourceReference": null
     }
   ]
 }
