@@ -33,7 +33,7 @@
     "./src/styles/print.css"
   ],
   "scripts": {
-    "test": "npm run runtime:check && node --test tests/runtime-version.test.mjs && node tests/run-primitive-component-tests.mjs && npm run test:ui-conformance:rules && node tests/machine-operability-audit.test.mjs && npm run machine:audit:check && node tests/run-machine-operability-tests.mjs && node tests/run-tutela-security-record-tests.mjs && node tests/run-print-experiments.mjs && node tests/run-report-fixture-tests.mjs && node tests/run-profile-fixture-tests.mjs && node tests/run-journal-fixture-tests.mjs && node tests/run-diagram-projection-tests.mjs && npm run test:forma-icons && npm run test:forma-icon-print",
+    "test": "npm run runtime:check && node --test tests/runtime-version.test.mjs && node tests/run-primitive-component-tests.mjs && node tests/run-bounded-sheet-tests.mjs && npm run test:ui-conformance:rules && node tests/machine-operability-audit.test.mjs && npm run machine:audit:check && node tests/run-machine-operability-tests.mjs && node tests/run-tutela-security-record-tests.mjs && node tests/run-print-experiments.mjs && node tests/run-report-fixture-tests.mjs && node tests/run-profile-fixture-tests.mjs && node tests/run-journal-fixture-tests.mjs && node tests/run-diagram-projection-tests.mjs && npm run test:forma-icons && npm run test:forma-icon-print",
     "test:print": "node tests/run-print-experiments.mjs",
     "site:build": "npm run runtime:build && node tools/build-site.mjs",
     "site:test": "node --test tests/site-build.test.mjs",

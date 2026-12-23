@@ -2,8 +2,8 @@
 
 This file is generated from the built Folio documentation catalog by `tools/machine-operability-audit.mjs`. It covers every registered print primitive and every published recipe.
 
-**Registered elements:** 27  
-**Component pass:** 27  
+**Registered elements:** 29  
+**Component pass:** 29  
 **Component needs retrofit:** 0  
 **Recipes:** 21  
 **Recipe pass:** 21  
@@ -22,6 +22,8 @@ The cross-browser machine suite separately proves stable native identity, light-
 | Element | Name | Category | Evidence |
 | --- | --- | --- | --- |
 | `ef-print-document` | Document | Document structure | passive light-DOM element; three semantic demos |
+| `ef-print-bounded-sheet` | Bounded Sheet | Physical composition | passive light-DOM element; three semantic demos |
+| `ef-print-fit-region` | Fit Region | Physical composition | passive light-DOM element; three semantic demos |
 | `ef-print-title-page` | Title Page | Document structure | passive light-DOM element; three semantic demos |
 | `ef-print-section` | Section | Document structure | passive light-DOM element; three semantic demos |
 | `ef-print-back-page` | Back Page | Document structure | passive light-DOM element; three semantic demos |

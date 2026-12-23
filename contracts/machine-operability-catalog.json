@@ -2,8 +2,8 @@
   "contract": "folio-machine-operability",
   "contractVersion": "1.0.0",
   "summary": {
-    "registeredElements": 27,
-    "componentPass": 27,
+    "registeredElements": 29,
+    "componentPass": 29,
     "componentNeedsRetrofit": 0,
     "recipes": 21,
     "recipePass": 21,
@@ -15,6 +15,54 @@
       "slug": "document",
       "title": "Document",
       "category": "Document structure",
+      "interaction": "document",
+      "identity": [
+        "consumer-supplied-native-id",
+        "semantic-child-structure"
+      ],
+      "actions": [
+        "inspect",
+        "follow-native-links-when-present"
+      ],
+      "state": [
+        "attributes",
+        "semantic-content"
+      ],
+      "completion": [
+        "dom-content-available"
+      ],
+      "status": "pass",
+      "reasons": []
+    },
+    {
+      "tag": "ef-print-bounded-sheet",
+      "slug": "bounded-sheet",
+      "title": "Bounded Sheet",
+      "category": "Physical composition",
+      "interaction": "document",
+      "identity": [
+        "consumer-supplied-native-id",
+        "semantic-child-structure"
+      ],
+      "actions": [
+        "inspect",
+        "follow-native-links-when-present"
+      ],
+      "state": [
+        "attributes",
+        "semantic-content"
+      ],
+      "completion": [
+        "dom-content-available"
+      ],
+      "status": "pass",
+      "reasons": []
+    },
+    {
+      "tag": "ef-print-fit-region",
+      "slug": "fit-region",
+      "title": "Fit Region",
+      "category": "Physical composition",
       "interaction": "document",
       "identity": [
         "consumer-supplied-native-id",
