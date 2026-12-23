@@ -1,5 +1,5 @@
 ---
-id: EV-PRINT-2026-0008
+id: EV-PRINT-2026-0009
 title: 2026 State Fair bounded-sheet reference
 research_area: print-components
 evidence_type: primary
@@ -16,7 +16,7 @@ related_theories: []
 tags: [print, bounded-sheet, adaptive-fit, state-fair]
 ---
 
-# EV-PRINT-2026-0008 — 2026 State Fair bounded-sheet reference
+# EV-PRINT-2026-0009 — 2026 State Fair bounded-sheet reference
 
 Date: 2026-09-25
 Status: implementation evidence

@@ -71,24 +71,6 @@
     "updated": "2026-09-22"
   },
   {
-    "created_by_agent": "chatgpt",
-    "decision_date": "2026-09-25",
-    "id": "DF-PRINT-2026-0004",
-    "path": "research/decisions/DF-PRINT-2026-0004--adopt-bounded-sheets-and-finite-fit-profiles.md",
-    "related_evidence": [
-      "EV-PRINT-2026-0008"
-    ],
-    "research_area": "print-components",
-    "status": "accepted",
-    "tags": [
-      "print",
-      "bounded-sheet",
-      "adaptive-fit",
-      "state-fair"
-    ],
-    "title": "Adopt bounded sheets with finite authored fit profiles"
-  },
-  {
     "created": "2026-09-29",
     "id": "DF-PRINT-2026-0004",
     "path": "research/decisions/DF-PRINT-2026-0004--adopt-stylesheet-recipes-for-professional-profile-layout.md",
@@ -160,5 +142,23 @@
     "title": "Adopt machine operability and semantic inspectability as public Folio contracts",
     "type": "decision-record",
     "updated": "2026-10-02"
+  },
+  {
+    "created_by_agent": "chatgpt",
+    "decision_date": "2026-09-25",
+    "id": "DF-PRINT-2026-0007",
+    "path": "research/decisions/DF-PRINT-2026-0007--adopt-bounded-sheets-and-finite-fit-profiles.md",
+    "related_evidence": [
+      "EV-PRINT-2026-0009"
+    ],
+    "research_area": "print-components",
+    "status": "accepted",
+    "tags": [
+      "print",
+      "bounded-sheet",
+      "adaptive-fit",
+      "state-fair"
+    ],
+    "title": "Adopt bounded sheets with finite authored fit profiles"
   }
 ]
